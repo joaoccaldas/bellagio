@@ -6,3 +6,7 @@ node_modules/
 .DS_Store
 *.pyc
 __pycache__/
+
+# Local default output of web/build.mjs; CI builds into _site
+web/worlds-dist/
+web/dist/luxor.html

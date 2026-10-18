@@ -14,6 +14,7 @@ import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import { computeBoundsTree, acceleratedRaycast } from 'three-mesh-bvh';
 import { Fountains, SHOWS } from './fountains.js';
 import { makePlaces, INFO } from './places.js';
+import { saveCanvasView } from '../../world-runtime/places.js';
 let PLACES = [];
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
@@ -294,7 +295,10 @@ function dressCity(root) {
       addSolid(o, { floor: true });
     } else if (ud.ground) {
       const key = ud.ground;
-      o.material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95, metalness: 0 });
+      // Satellite color already contains sunlight and shadows. Keep Luxor's
+      // existing image unlit, with explicit night dimming instead of lighting twice.
+      o.material = key === 'luxor' ? new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}) : new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95, metalness: 0 });
+      if(key === 'luxor') (dyn.satellite = dyn.satellite || []).push(o);
       texLoader.load(A + file[key], t => {
         t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4;
         o.material.map = t; o.material.needsUpdate = true;
@@ -304,10 +308,14 @@ function dressCity(root) {
       o.material = cityMaterial(ud.city || (n === 'eiffel' ? 'steel' : 'block'));
       addSolid(o, { floor: true, wall: true });
     } else if (ud.mat === 'luxor_glass' || n.includes('pyramid')) {
-      o.material = new THREE.MeshPhysicalMaterial({ color: 0x0c0d0f, roughness: .05, metalness: .84, envMapIntensity: 1.2, side: THREE.DoubleSide });
+      o.material = new THREE.MeshPhysicalMaterial({ color: 0x10141a, roughness: .16, metalness: .1, ior:1.5, clearcoat:.25, clearcoatRoughness:.12, envMapIntensity: .65, side: THREE.DoubleSide });
       addSolid(o, { floor: true, wall: true });
     } else if (n.startsWith('LUXOR_')) {
-      if (o.material) { o.material.envMapIntensity = 1; o.material.roughness = .7; }
+      if (o.material) {
+        o.material = o.material.clone();
+        o.material.color.set(n.includes('sphinx') ? 0xb69a70 : n.includes('obelisk') ? 0xc2ae8d : n.includes('apex') ? 0xa98d57 : 0x9c9891);
+        o.material.envMapIntensity = .55; o.material.roughness = n.includes('apex') ? .35 : .78;
+      }
       addSolid(o, { floor: true, wall: true });
     }
   });
@@ -400,7 +408,7 @@ function build(root, cityRoot) {
     if (p) go(p, 0.4);
     return !!p;
   };
-  const asked = decodeURIComponent((location.hash || '').slice(1));
+  const asked = decodeURIComponent((location.hash || '').slice(1)) || document.body.dataset.initialPlace || ''; 
   const hit = asked && PLACES.find(q => q.name && q.name.toLowerCase() === asked.toLowerCase() && q.pos);
   go(hit || PLACES[0], hit ? 0.05 : 0);
 }
@@ -490,6 +498,7 @@ function applyTime(force) {
   mountains.material.color.setRGB(lerp(.03, .54, day), lerp(.03, .5, day), lerp(.04, .47, day));
   scene.environment = S.night > .5 ? (env.night || null) : (env.day || null);
   renderer.toneMappingExposure = S.exposure * lerp(1.05, .82, day) * (wasIn ? .72 : 1);
+  for (const o of dyn.satellite || []) o.material.color.setScalar(lerp(.16,1,day));
   for (const m of bakedMats) { m.userData.u.uMix.value = S.night; }
   for (const o of dyn.emit || []) {
     const k = o.userData.dynKind === 'always' ? 1 : S.night;
@@ -519,6 +528,7 @@ function flyTo(pos, target, dur = 2.4, done) {
 }
 function go(place, dur = 2.6) {
   if (S.busy) return;
+  document.body.dataset.place = place.name;
   const p = W(...place.pos), t = W(...place.look);
   setMode(place.walk ? 'walk' : 'orbit', false);
   if (place.walk) S.walkY = place.pos[2] - 1.65;
@@ -726,6 +736,7 @@ function openPortableRoom(room) {
 // ------------------------------------------------------------------ UI
 function ui() {
   const list = $('#places');
+  $('#saveView').onclick = async () => { const button=$('#saveView');try{composer.render();await saveCanvasView(canvas,'vegas-'+(document.body.dataset.place||'view').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png');button.textContent='View prepared';}catch(error){console.error('View capture failed',error);button.textContent='Could not save view · try again';} };
   let lastGroup = '';
   PLACES.forEach((p, i) => {
     if (p.group !== lastGroup) { const h = document.createElement('h4'); h.textContent = p.group; list.appendChild(h); lastGroup = p.group; }

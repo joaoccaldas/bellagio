@@ -28,7 +28,40 @@
       "route": "worlds/st-george/",
       "source": "joaoccaldas/canyonmuseum",
       "places": 7,
-      "era": "2022-10-28/29"
+      "era": "2022-10-28/29",
+      "assets": [
+        {
+          "id": "st-george-elevation",
+          "path": "worlds/st-george/geo/terrain.json",
+          "role": "elevation",
+          "sha256": "79bdd8d467ae1ff244a5ea9d6d4f93374b0b0b60af9ef64eaf82feb1cdebfdc9"
+        },
+        {
+          "id": "st-george-imagery",
+          "path": "worlds/st-george/geo/terrain.jpg",
+          "role": "imagery",
+          "sha256": "bd8a8748105476b83cb2afaa75adfcb2cf3b473aabe2b9d396eb849e8bdd1db7"
+        }
+      ],
+      "runtimeEntry": "web/worlds-dist/worlds/st-george/index.html",
+      "proceduralComponents": [
+        {
+          "id": "landmark-massing",
+          "source": "worlds/st-george/index.html",
+          "reuse": "Illustrative primitives; not measured architecture."
+        },
+        {
+          "id": "place-markers",
+          "source": "worlds/st-george/index.html",
+          "reuse": "Shared geographic placement and marker geometry."
+        },
+        {
+          "id": "illustrative-connections",
+          "source": "world-runtime/geo-terrain.js",
+          "reuse": "Terrain-sampled links; not an official race course."
+        }
+      ],
+      "rights": "Existing Esri imagery / AWS Terrarium attribution; destination reuse rights require review."
     },
     {
       "id": "nice",
@@ -38,7 +71,186 @@
       "kind": "multi-location-world",
       "route": "worlds/nice/",
       "source": "joaoccaldas/bellagio",
-      "places": 10
+      "places": 10,
+      "assets": [
+        {
+          "id": "nice-elevation",
+          "path": "worlds/nice/geo/terrain.json",
+          "role": "elevation",
+          "sha256": "d171eab942c8c086fc22678a8ba4eb45d437b363078c9b44658f8bd91eb86381"
+        },
+        {
+          "id": "nice-imagery",
+          "path": "worlds/nice/geo/terrain.jpg",
+          "role": "imagery",
+          "sha256": "223f0e95507fb7cce706576bcb96104ca9a6f2133472e36e7be9b7d8c61603e2"
+        }
+      ],
+      "runtimeEntry": "web/worlds-dist/worlds/nice/index.html",
+      "proceduralComponents": [
+        {
+          "id": "landmark-massing",
+          "source": "worlds/nice/index.html",
+          "reuse": "Illustrative primitives; not measured architecture."
+        },
+        {
+          "id": "place-markers",
+          "source": "worlds/nice/index.html",
+          "reuse": "Shared geographic placement and marker geometry."
+        },
+        {
+          "id": "illustrative-connections",
+          "source": "world-runtime/geo-terrain.js",
+          "reuse": "Terrain-sampled links; not an official race course."
+        }
+      ],
+      "rights": "Existing Esri imagery / AWS Terrarium attribution; destination reuse rights require review."
+    },
+    {
+      "id": "luxor",
+      "name": "Luxor",
+      "kind": "world-zone",
+      "parent": "vegas",
+      "route": "worlds/vegas/luxor.html",
+      "runtimeEntry": "web/dist/luxor.html",
+      "source": "joaoccaldas/bellagio",
+      "assets": [
+        {
+          "id": "bellagio",
+          "path": "assets/bellagio.glb",
+          "role": "reusable-model",
+          "sha256": "0879f6da6c692ec971497b878c3b808c3af9a52d70f38e5b862f6bda1832e204"
+        },
+        {
+          "id": "city",
+          "path": "assets/city.glb",
+          "role": "reusable-model",
+          "sha256": "9c5e3276aa12def32571857231d4bc66f66fbe06e9e27e66f594aa886db70985"
+        },
+        {
+          "id": "city_strip",
+          "path": "assets/city_strip.jpg",
+          "role": "runtime-input",
+          "sha256": "5e48eddc0e4920f35e0758fe025cc998d0131c4c4d9e29ddde43d33a0d0f8dee"
+        },
+        {
+          "id": "city_valley",
+          "path": "assets/city_valley.jpg",
+          "role": "runtime-input",
+          "sha256": "9567fedb1a1bfb20ecdf0748f85f111ce8a1a79529ee1d81727e49e2cd7cd818"
+        },
+        {
+          "id": "city_wide",
+          "path": "assets/city_wide.jpg",
+          "role": "runtime-input",
+          "sha256": "112cd9c2de7a6827b3c59cb5d4532971684b8a91203d38c0d6eec1898b402d2a"
+        },
+        {
+          "id": "env_day",
+          "path": "assets/env_day.hdr",
+          "role": "runtime-input",
+          "sha256": "b2ca932596cc8ae96a62fb468a1a8eacfd60ea04cea179885ca32ec1fb90bf39"
+        },
+        {
+          "id": "env_night",
+          "path": "assets/env_night.hdr",
+          "role": "runtime-input",
+          "sha256": "c64c8222b1dbd72cca32e256e4b720d4c3d94f0758b5fc0858f7e43338d10096"
+        },
+        {
+          "id": "lm_interior_day",
+          "path": "assets/lm_interior_day.webp",
+          "role": "runtime-input",
+          "sha256": "0121624214e096013cd9a403238974efa93b6d3e3081ae6151c386443d7626a6"
+        },
+        {
+          "id": "lm_interior_night",
+          "path": "assets/lm_interior_night.webp",
+          "role": "runtime-input",
+          "sha256": "b38dcd79d1528b542fa74682f5fa1ab7798ea27526825ecdd806587227008e83"
+        },
+        {
+          "id": "lm_luxor_day",
+          "path": "assets/lm_luxor_day.webp",
+          "role": "runtime-input",
+          "sha256": "ef63db297d8324289c77689ecba39d0f0aa439806dafa0274ec807003ea30598"
+        },
+        {
+          "id": "lm_luxor_night",
+          "path": "assets/lm_luxor_night.webp",
+          "role": "runtime-input",
+          "sha256": "2b8d9acc43b4bb2facee5bb1a8db7f2ca53bfb2b41aa32bf6835487263d955ab"
+        },
+        {
+          "id": "lm_penthouse_day",
+          "path": "assets/lm_penthouse_day.webp",
+          "role": "runtime-input",
+          "sha256": "4d921cc6b7fd4e47a1ba31941ccee36976b43fa5ae0f38e4e4de514c2827e81b"
+        },
+        {
+          "id": "lm_penthouse_night",
+          "path": "assets/lm_penthouse_night.webp",
+          "role": "runtime-input",
+          "sha256": "eb8a6f43a4420fa5f431ebbc494185102edbb5b9c032b9b247a6c7d13d791570"
+        },
+        {
+          "id": "lm_site_day",
+          "path": "assets/lm_site_day.webp",
+          "role": "runtime-input",
+          "sha256": "61670d52fb9435249317037ba13baad9ea1cdc340477c506aea051f3395cc99b"
+        },
+        {
+          "id": "lm_site_night",
+          "path": "assets/lm_site_night.webp",
+          "role": "runtime-input",
+          "sha256": "a9291ac05e6acc1f7bcb610ec2c91a0b1f299a9f83251b7b1a8faeddd749cb21"
+        },
+        {
+          "id": "lm_tower_day",
+          "path": "assets/lm_tower_day.webp",
+          "role": "runtime-input",
+          "sha256": "4df49e5d62a1c59e0c0ff8a873f02cf2c3427267d362247c6fadbab5eaa394d1"
+        },
+        {
+          "id": "lm_tower_night",
+          "path": "assets/lm_tower_night.webp",
+          "role": "runtime-input",
+          "sha256": "ff89f15e302822027334cd07752ee430048b28a6b377b94ce62a100ad00c0dd6"
+        },
+        {
+          "id": "lm_village_day",
+          "path": "assets/lm_village_day.webp",
+          "role": "runtime-input",
+          "sha256": "e78f6d21ab5287dd3b1756482b6e5c3081800714eca417a0161cfdf3a390b883"
+        },
+        {
+          "id": "lm_village_night",
+          "path": "assets/lm_village_night.webp",
+          "role": "runtime-input",
+          "sha256": "878f757843627f8170e813a0cf3d31c40f577b5d841d159f981a919391d81dea"
+        },
+        {
+          "id": "luxor_sat",
+          "path": "assets/luxor_sat.jpg",
+          "role": "runtime-input",
+          "sha256": "3547f8a4ae8e70d166846aff2d7be50006733958045943b4862a74dbbc516575"
+        },
+        {
+          "id": "manifest",
+          "path": "assets/manifest.json",
+          "role": "runtime-input",
+          "sha256": "b6e8ec5717cda1f19ee7fb6cdb6b3504ee70b7c05cae7f8ab58c4640c2c4dd2e"
+        }
+      ],
+      "partFilter": "LUXOR_",
+      "proceduralComponents": [
+        {
+          "id": "luxor-night-beam",
+          "source": "web/src/main.js",
+          "reuse": "Runtime effect, not a standalone emissive-light model."
+        }
+      ],
+      "rights": "Source reconstruction from imagery/published dimensions; not an official manufacturer asset or accepted replica."
     }
   ]
 }

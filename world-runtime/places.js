@@ -15,7 +15,7 @@ function css(){
   document.head.appendChild(s);
 }
 
-export function installPlacesPanel({ title='Places', places=[], onSelect, initial=null }={}){
+export function installPlacesPanel({ title='Places', places=[], onSelect, onCapture, initial=null }={}){
   css();
   const btn=document.createElement('button'); btn.className='cw-places-btn'; btn.type='button'; btn.textContent='Places';
   const panel=document.createElement('section'); panel.className='cw-places'; panel.setAttribute('aria-label',title);
@@ -37,6 +37,7 @@ export function installPlacesPanel({ title='Places', places=[], onSelect, initia
     });
     list.appendChild(b); buttons.set(p.id,b);
   }
+  if(onCapture){const save=document.createElement('button');save.type='button';save.className='cw-place';save.textContent='Save this view';save.addEventListener('click',async()=>{save.disabled=true;save.textContent='Preparing view…';try{await onCapture();save.textContent='View prepared';}catch(error){console.error('View capture failed',error);save.textContent='Could not save view · try again';}finally{save.disabled=false;}});panel.append(save);}
   btn.setAttribute('aria-expanded','false');
   btn.addEventListener('click',()=>{
     const on=panel.classList.toggle('on'); btn.setAttribute('aria-expanded',String(on));
@@ -60,4 +61,14 @@ export function flyCamera({camera,controls,toPosition,toTarget,duration=1.2,onUp
   };
   raf=requestAnimationFrame(step);
   return ()=>cancelAnimationFrame(raf);
+}
+
+// Attached blob downloads work in Safari as well as standalone and embedded worlds.
+export function saveCanvasView(canvas,name){
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>{
+  if(!blob){reject(new Error('Canvas capture is unavailable'));return;}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);resolve();
+ },'image/png'));
 }

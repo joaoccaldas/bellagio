@@ -8,25 +8,25 @@
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07151d;color:#fff;font-family:Inter,system-ui,sans-serif}
 *{box-sizing:border-box}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.caption{position:fixed;z-index:4;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));max-width:620px;pointer-events:none;text-shadow:0 2px 18px #000}
+.caption{position:fixed;z-index:4;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));max-width:620px;pointer-events:none;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,rgba(7,21,29,.75),rgba(7,21,29,.05));padding:16px;border-radius:12px}
 .caption h1{font-size:clamp(28px,7vw,52px);margin:0 0 5px;line-height:.95}.caption p{margin:0;color:#d9e9ef;font-size:12px;line-height:1.42}.hint{margin-top:7px;font-size:10px;color:#9fc7d1}.attr{margin-top:5px;font-size:9px;color:#a9c6ce}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Interactive Nice World Championship 3D world"></canvas>
-<div class="caption"><h1 id="placeTitle">Nice</h1><p id="placeText">World Championship geography from Plage des Ponchettes and the Promenade des Anglais into the Alpes-Maritimes.</p><div class="hint">Drag to orbit · pinch / wheel to zoom · Places to travel</div><div class="attr">Imagery: Esri World Imagery · Elevation: AWS Terrarium</div></div>
+<div class="caption"><h1 id="placeTitle">Nice</h1><p id="placeText">World Championship geography from Plage des Ponchettes and the Promenade des Anglais into the Alpes-Maritimes.</p><div class="hint">Drag to orbit · pinch / wheel to zoom · Places to travel</div><div class="attr">Imagery: Esri · Elevation: AWS Terrarium · Connections and landmark massing are illustrative.</div></div>
 <script type="importmap">{"imports":{"three":"https://esm.sh/three@0.160.0","three/":"https://esm.sh/three@0.160.0/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { detectDevice, installWorldNav, installResize, createFrameLoop, markWorldReady } from '../../world-runtime/core.js';
-import { installPlacesPanel, flyCamera } from '../../world-runtime/places.js';
-import { loadGeoTerrain, localMeters } from '../../world-runtime/geo-terrain.js';
+import { installPlacesPanel, flyCamera, saveCanvasView } from '../../world-runtime/places.js';
+import { loadGeoTerrain, localMeters, terrainConnection } from '../../world-runtime/geo-terrain.js';
 
 const {coarse}=detectDevice();
 const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#c'),antialias:!coarse,powerPreference:'high-performance'});
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9ced8);scene.fog=new THREE.FogExp2(0xc7dfe5,.000035);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9ced8);scene.fog=new THREE.FogExp2(0xc7dfe5,.0000065);
 const camera=new THREE.PerspectiveCamera(48,1,2,150000);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=25;controls.maxDistance=85000;controls.maxPolarAngle=Math.PI*.495;controls.screenSpacePanning=true;controls.zoomSpeed=.9;controls.panSpeed=.7;
 controls.touches.ONE=THREE.TOUCH.ROTATE;controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
@@ -44,7 +44,7 @@ const P={
  andon:{label:'Andon',description:'High inland course village',lat:43.7742,lon:6.7872},
  greolieres:{label:'Gréolières',description:'Technical mountain section',lat:43.79667,lon:6.94417}
 };
-let geo=null,cancelFlight=null;
+let geo=null,cancelFlight=null,terrainAvailable=false;
 
 function marker(pos,color=0x29b8e6,height=130){
  const g=new THREE.Group();g.position.copy(pos);
@@ -57,10 +57,9 @@ function boxAt(lat,lon,w,h,d,mat,y=0){
  const p=geo.toWorld(lat,lon,y),m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.copy(p);m.position.y+=h/2;scene.add(m);return m;
 }
 function routeLine(keys,color=0x183b55){
- const pts=keys.map(k=>geo.toWorld(P[k].lat,P[k].lon,18));
- const curve=new THREE.CatmullRomCurve3(pts);
- const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,120,7,6,false),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.72,toneMapped:false}));
- scene.add(tube);
+ const points=terrainConnection(geo,keys.map(k=>P[k]));
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:.9,toneMapped:false}));
+ line.name='ILLUSTRATIVE_CONNECTION';line.userData.asset_id='illustrative-place-connection';line.userData.not_official_course=true;scene.add(line);
 }
 function destinationView(id){
  if(id==='overview') return {pos:new THREE.Vector3(5000,33000,34000),target:new THREE.Vector3(0,600,0),title:'Nice',text:'Real satellite terrain from the Côte d’Azur into Vence, Gourdon, Andon and Gréolières.'};
@@ -71,14 +70,15 @@ function destinationView(id){
 }
 function goto(id){
  const v=destinationView(id);cancelFlight?.();cancelFlight=flyCamera({camera,controls,toPosition:v.pos,toTarget:v.target,duration:id==='overview'?1.5:1.25});
- document.querySelector('#placeTitle').textContent=v.title;document.querySelector('#placeText').textContent=v.text;
+ document.querySelector('#placeTitle').textContent=v.title;document.querySelector('#placeText').textContent=terrainAvailable?v.text:'Schematic fallback · geographic terrain unavailable.';
+ document.body.dataset.place=id;
 }
 
 async function init(){
- installWorldNav({href:'../../'});
- try{geo=await loadGeoTerrain(THREE,scene,{base:'./geo/',segments:coarse?96:128});}
+ installWorldNav({href:'../../index.html'});
+ try{geo=await loadGeoTerrain(THREE,scene,{base:'./geo/',segments:coarse?96:128,unlit:true});terrainAvailable=true;}
  catch(e){
-   console.error('Real terrain unavailable, using fallback',e);
+   console.error('Terrain unavailable; showing a schematic fallback',e);
    const plane=new THREE.Mesh(new THREE.PlaneGeometry(60000,40000,20,20),new THREE.MeshStandardMaterial({color:0x78939b,roughness:1}));plane.rotation.x=-Math.PI/2;scene.add(plane);
    const center={lat:43.75,lon:7.05};
    geo={toWorld:(lat,lon,y=0)=>{const [x,n]=localMeters(lat,lon,center);return new THREE.Vector3(x,y,-n)}};
@@ -98,9 +98,9 @@ async function init(){
  routeLine(['ponchettes','promenade','airport'],0x165f83);
  routeLine(['promenade','vence','gourdon','andon','greolieres'],0x263947);
  const places=[{id:'overview',label:'Whole Nice world',description:'Coast + Alpes-Maritimes'},...Object.entries(P).map(([id,p])=>({id,label:p.label,description:p.description}))];
- installPlacesPanel({title:'Nice places',places,initial:'overview',onSelect:p=>goto(p.id)});
+ installPlacesPanel({title:'Nice places',places,initial:'overview',onSelect:p=>goto(p.id),onCapture:()=>{renderer.render(scene,camera);return saveCanvasView(renderer.domElement,'nice-'+(document.body.dataset.place||'overview')+'.png');}});
  goto('overview');
- markWorldReady({id:'nice',detail:{kind:'geo-race-world',places:places.length}});
+ markWorldReady({id:'nice',detail:{terrainAvailable,kind:'geo-race-world',places:places.length}});
 }
 installResize({renderer,camera,quality:()=>coarse?'balanced':'high'});
 createFrameLoop(()=>{controls.update();renderer.render(scene,camera)});

@@ -81,7 +81,7 @@ jobs:
         working-directory: web
         run: |
           npm ci
-          OUT_DIR=../_site/worlds/vegas node build.mjs
+          OUT_DIR=../_site/worlds/vegas WORLDS_OUT_DIR=../_site node build.mjs
 
       - name: Build pinned recovered KONA room runtime
         run: |
@@ -113,9 +113,9 @@ jobs:
           python tools/patch_kona_world.py
 
           # St. George and Nice: native race worlds owned by this world repo.
-          cp worlds/st-george/index.html _site/worlds/st-george/index.html
+          test -f _site/worlds/st-george/index.html
           cp -R worlds/st-george/geo _site/worlds/st-george/geo
-          cp worlds/nice/index.html _site/worlds/nice/index.html
+          test -f _site/worlds/nice/index.html
           cp -R worlds/nice/geo _site/worlds/nice/geo
 
           cp worlds/registry.json _site/worlds/registry.json

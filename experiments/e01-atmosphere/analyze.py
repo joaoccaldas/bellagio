@@ -1,0 +1,73 @@
+"""Objective image descriptors for E01 captures. These are depth-cue proxies,
+not realism scores: realism needs the blind review sheet.
+
+far/near = top and bottom thirds of the frame (the pinned views look down,
+so the top of the frame is farther away). Lower far/near contrast ratio means
+a stronger atmospheric-perspective cue; ~1.0 means none.
+    python3 analyze.py <out-dir>
+"""
+import json, sys, random
+from pathlib import Path
+from PIL import Image, ImageChops, ImageStat
+
+out = Path(sys.argv[1])
+res = json.loads((out / "results.json").read_text())
+
+
+def band(img, i):
+    w, h = img.size
+    return img.crop((0, i * h // 3, w, (i + 1) * h // 3))
+
+
+def desc(img):
+    L = img.convert("L")
+    S = img.convert("HSV").getchannel("S")
+    d = {}
+    for name, i in (("far", 0), ("near", 2)):
+        st = ImageStat.Stat(band(L, i))
+        d[name] = {"meanL": round(st.mean[0], 1), "rmsContrast": round(st.stddev[0] / max(st.mean[0], 1), 3),
+                   "meanSat": round(ImageStat.Stat(band(S, i)).mean[0], 1)}
+    d["farNearContrastRatio"] = round(d["far"]["rmsContrast"] / max(d["near"]["rmsContrast"], 1e-6), 3)
+    return d
+
+
+metrics = {}
+for r in res["results"]:
+    for view, v in r["views"].items():
+        metrics[f'{r["variant"]}-{view}'] = desc(Image.open(out / v["file"]).convert("RGB"))
+for key in list(metrics):
+    var, view = key.split("-", 1)
+    ref = Image.open(out / f"B-{view}.png").convert("RGB")
+    diff = ImageChops.difference(Image.open(out / f"{key}.png").convert("RGB"), ref)
+    metrics[key]["meanAbsDiffVsB"] = round(sum(ImageStat.Stat(diff).mean) / 3, 2)
+(out / "metrics.json").write_text(json.dumps(metrics, indent=2))
+
+# Blind pairs: B (current candidate) vs each other variant, per view, order and
+# labels randomised with a recorded seed; the key is kept in a separate file.
+rng = random.Random(20261018)
+pairs, key = [], []
+for view in ("overview", "snow_canyon"):
+    for other in ("A", "C", "D", "E"):
+        left, right = rng.sample(["B", other], 2)
+        pid = f"P{len(pairs) + 1:02d}"
+        pairs.append((pid, f"{left}-{view}.png", f"{right}-{view}.png"))
+        key.append({"pair": pid, "view": view, "left": left, "right": right})
+rng.shuffle(pairs)
+(out / "blind-key.json").write_text(json.dumps({"seed": 20261018, "pairs": key}, indent=2))
+rows = "".join(
+    f'<section><h2>{p}</h2><div class="row"><figure><img src="{l}"><figcaption>Left</figcaption></figure>'
+    f'<figure><img src="{r}"><figcaption>Right</figcaption></figure></div>'
+    f'<p>More realistic: <label><input type="radio" name="{p}" value="L">Left</label> '
+    f'<label><input type="radio" name="{p}" value="R">Right</label> '
+    f'<label><input type="radio" name="{p}" value="=">No difference</label> · Depth/scale clearer: '
+    f'<label><input type="radio" name="{p}d" value="L">Left</label> <label><input type="radio" name="{p}d" value="R">Right</label> '
+    f'<label><input type="radio" name="{p}d" value="=">Same</label></p></section>'
+    for p, l, r in pairs)
+(out / "blind-review.html").write_text(
+    '<!doctype html><meta charset="utf-8"><title>E01 blind review</title>'
+    '<style>body{font:14px system-ui;margin:16px;background:#111;color:#eee}.row{display:flex;gap:8px;flex-wrap:wrap}'
+    'figure{margin:0;flex:1 1 420px}img{width:100%}section{margin-bottom:28px}</style>'
+    '<h1>E01 · St. George blind pairs</h1><p>Do not open blind-key.json until all pairs are rated. '
+    'Rate on the same screen, full-screen browser. Then run copy(JSON.stringify([...document.querySelectorAll("input:checked")].map(i=>[i.name,i.value]))) in the console and save the result as ratings-&lt;name&gt;.json.</p>'
+    + rows)
+print(json.dumps(metrics, indent=1))

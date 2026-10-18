@@ -15,12 +15,49 @@
 export const VARIANTS = {
   C: { label: 'Uniform Beer–Lambert, V=120 km, existing colour', visibilityM: 120000, scaleHeightM: 0, airlight: 0xc08f70, background: 0xb98361 },
   D: { label: 'Height-dependent Beer–Lambert, V=120 km at datum, H=1.2 km, existing colour', visibilityM: 120000, scaleHeightM: 1200, airlight: 0xc08f70, background: 0xb98361 },
-  E: { label: 'As D, with clear-sky airlight used for both haze and horizon', visibilityM: 120000, scaleHeightM: 1200, airlight: 0xaebdcc, background: 0xaebdcc }
+  E: { label: 'As D, with clear-sky airlight used for both haze and horizon', visibilityM: 120000, scaleHeightM: 1200, airlight: 0xaebdcc, background: 0xaebdcc },
+  // F isolates the world-edge defect: B's fog untouched, terrain border
+  // dissolves over the outer 12% into the imagery's own mean border colour,
+  // which also becomes the horizon. No geometry, no extra draw calls.
+  F: { label: 'B, with terrain edge dissolving into its own border colour', keepFog: true, edgeFade: 0.12 }
 };
+
+function borderColour(THREE, image) {
+  const n = 128, c = document.createElement('canvas'); c.width = c.height = n;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(image, 0, 0, n, n);
+  const px = g.getImageData(0, 0, n, n).data; let r = 0, gg = 0, b = 0, k = 0;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (Math.min(x, y, n - 1 - x, n - 1 - y) > 3) continue;
+    const i = (y * n + x) * 4; r += px[i]; gg += px[i + 1]; b += px[i + 2]; k++;
+  }
+  return new THREE.Color().setRGB(r / k / 255, gg / k / 255, b / k / 255, THREE.SRGBColorSpace);
+}
+
+export function edgeDissolve(THREE, scene, fade) {
+  const mesh = scene.getObjectByName('GEO_TERRAIN');
+  if (!mesh?.material?.map?.image) throw new Error('E01 F: terrain map unavailable');
+  const colour = borderColour(THREE, mesh.material.map.image);
+  mesh.material.onBeforeCompile = s => {
+    s.uniforms.edgeColour = { value: colour };
+    s.fragmentShader = s.fragmentShader.replace('void main() {', 'uniform vec3 edgeColour;\nvoid main() {')
+      .replace('#include <map_fragment>', `#include <map_fragment>
+  float edgeD = min( min( vMapUv.x, 1.0 - vMapUv.x ), min( vMapUv.y, 1.0 - vMapUv.y ) );
+  diffuseColor.rgb = mix( edgeColour, diffuseColor.rgb, smoothstep( 0.0, ${fade.toFixed(3)}, edgeD ) );`);
+  };
+  mesh.material.needsUpdate = true;
+  scene.background = colour.clone();
+  return '#' + colour.getHexString(THREE.SRGBColorSpace);
+}
 
 export function applyAtmosphere(THREE, id) {
   const v = VARIANTS[id];
   if (!v) throw new Error('Unknown E01 variant ' + id);
+  if (v.keepFog) return {
+    variant: { id, ...v },
+    fog: () => new THREE.FogExp2(0xc08f70, .000008),
+    background: () => new THREE.Color(0xb98361),
+    afterTerrain: scene => { window.__e01.edgeColour = edgeDissolve(THREE, scene, v.edgeFade); }
+  };
   const beta0 = 3.912 / v.visibilityM;
   const H = v.scaleHeightM.toFixed(1);
   const C = THREE.ShaderChunk;

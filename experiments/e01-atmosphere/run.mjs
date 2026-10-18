@@ -21,7 +21,7 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const VIEWS = ['overview', 'snow_canyon'];
 const VARIANTS = [
   { id: 'A', port: 8731, inject: false }, { id: 'B', port: 8732, inject: false },
-  { id: 'C', port: 8732, inject: true }, { id: 'D', port: 8732, inject: true }, { id: 'E', port: 8732, inject: true }
+  { id: 'C', port: 8732, inject: true }, { id: 'D', port: 8732, inject: true }, { id: 'E', port: 8732, inject: true }, { id: 'F', port: 8732, inject: true }
 ];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const servers = [[8731, baseRoot], [8732, branchRoot]].map(([port, dir]) =>
@@ -41,9 +41,11 @@ s.sample=n=>new Promise(res=>{const dt=[],dc=[];let last=performance.now(),k=0;s
 function inject(src, id) {
   const a = "import * as THREE from 'three';";
   const b = 'scene.background=new THREE.Color(0xb98361);scene.fog=new THREE.FogExp2(0xc08f70,.000008);';
-  if (!src.includes(a) || !src.includes(b)) throw new Error('Injection anchors missing: candidate source changed');
+  const t = 'unlit:true});terrainAvailable=true;';
+  if (!src.includes(a) || !src.includes(b) || !src.includes(t)) throw new Error('Injection anchors missing: candidate source changed');
   return src.replace(a, `${a}\nimport {applyAtmosphere} from '../../experiments/e01-atmosphere/atmosphere.js';\nconst __atm=applyAtmosphere(THREE,'${id}');window.__e01.variant=__atm.variant;`)
-    .replace(b, 'scene.background=__atm.background();scene.fog=__atm.fog();');
+    .replace(b, 'scene.background=__atm.background();scene.fog=__atm.fog();')
+    .replace(t, `${t}__atm.afterTerrain?.(scene);`);
 }
 
 async function connect(wsUrl) {
@@ -75,7 +77,7 @@ async function runVariant(v) {
   const t0 = Date.now();
   while (!(await evaluate(c, 'window.__e01&&window.__e01.ready')) && Date.now() - t0 < 60000) await sleep(250);
   const ready = await evaluate(c, 'window.__e01.ready');
-  const result = { variant: v.id, ready, readyMs: Date.now() - t0, gpu: await evaluate(c, 'window.__e01.gpu()'), atmosphere: await evaluate(c, 'window.__e01.variant||null'), errors, views: {} };
+  const result = { variant: v.id, ready, readyMs: Date.now() - t0, gpu: await evaluate(c, 'window.__e01.gpu()'), atmosphere: await evaluate(c, 'window.__e01.variant||null'), edgeColour: await evaluate(c, 'window.__e01.edgeColour||null'), errors, views: {} };
   if (!ready?.terrainAvailable && v.id !== 'A') throw new Error(`${v.id}: real terrain not reported`);
   for (const view of VIEWS) {
     await evaluate(c, `document.querySelector('.cw-place[data-id="${view}"]').click()`);
@@ -99,7 +101,15 @@ async function runVariant(v) {
 try {
   await sleep(1500);
   for (let i = 0; i < 40; i++) { try { await fetch('http://127.0.0.1:9333/json/version'); break; } catch { await sleep(250); } }
+  // Rounds > 1 re-run every variant in a fresh seeded order, so position in the
+  // run (cache warmth, thermal state) is not confounded with the variant.
+  const rounds = Number(process.argv[4] || 1), only = process.env.E01_VARIANTS?.split(',');
+  const chosen = only ? VARIANTS.filter(v => only.includes(v.id)) : VARIANTS;
+  let seed = 20261018; const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
   const results = [];
-  for (const v of VARIANTS) { results.push(await runVariant(v)); console.log(v.id, 'done'); }
-  fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify({ experiment: 'E01-st-george-atmosphere', at: new Date().toISOString(), viewport: '1440x900@1x', chrome: (await (await fetch('http://127.0.0.1:9333/json/version')).json()).Browser, results }, null, 2));
+  for (let round = 1; round <= rounds; round++) {
+    const order = rounds > 1 ? chosen.map(v => [rand(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]) : chosen;
+    for (const v of order) { results.push({ round, ...(await runVariant(v)) }); console.log(`round ${round} ${v.id} done`); }
+  }
+  fs.writeFileSync(path.join(outDir, 'results.json'), JSON.stringify({ experiment: 'E01-st-george-atmosphere', at: new Date().toISOString(), rounds, viewport: '1440x900@1x', chrome: (await (await fetch('http://127.0.0.1:9333/json/version')).json()).Browser, results }, null, 2));
 } finally { cleanup(); }

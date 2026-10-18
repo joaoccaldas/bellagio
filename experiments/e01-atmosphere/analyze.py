@@ -47,7 +47,7 @@ for key in list(metrics):
 rng = random.Random(20261018)
 pairs, key = [], []
 for view in ("overview", "snow_canyon"):
-    for other in ("A", "C", "D", "E"):
+    for other in ("A", "C", "D", "E", "F"):
         left, right = rng.sample(["B", other], 2)
         pid = f"P{len(pairs) + 1:02d}"
         pairs.append((pid, f"{left}-{view}.png", f"{right}-{view}.png"))

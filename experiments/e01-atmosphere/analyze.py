@@ -68,6 +68,15 @@ rows = "".join(
     '<style>body{font:14px system-ui;margin:16px;background:#111;color:#eee}.row{display:flex;gap:8px;flex-wrap:wrap}'
     'figure{margin:0;flex:1 1 420px}img{width:100%}section{margin-bottom:28px}</style>'
     '<h1>E01 · St. George blind pairs</h1><p>Do not open blind-key.json until all pairs are rated. '
-    'Rate on the same screen, full-screen browser. Then run copy(JSON.stringify([...document.querySelectorAll("input:checked")].map(i=>[i.name,i.value]))) in the console and save the result as ratings-&lt;name&gt;.json.</p>'
-    + rows)
+    'Rate on the same screen, full-screen browser. Answer every question, then download your ratings.</p>'
+    '<p><label>Rater initials <input id="rater" maxlength="12" autocomplete="off"></label></p>'
+    + rows +
+    '<p><button id="save" type="button">Download ratings</button> <span id="msg"></span></p>'
+    '<script>document.getElementById("save").onclick=()=>{const r=document.getElementById("rater").value.trim().replace(/[^A-Za-z0-9_-]/g,"");'
+    'const q=[...new Set([...document.querySelectorAll("input[type=radio]")].map(i=>i.name))];'
+    'const a=Object.fromEntries([...document.querySelectorAll("input:checked")].map(i=>[i.name,i.value]));'
+    'const m=document.getElementById("msg");if(!r){m.textContent="Add your initials first.";return}'
+    'const miss=q.filter(n=>!(n in a));if(miss.length){m.textContent=miss.length+" questions unanswered.";return}'
+    'const b=new Blob([JSON.stringify({experiment:"E01",rater:r,at:new Date().toISOString(),screen:screen.width+"x"+screen.height,answers:a},null,2)],{type:"application/json"});'
+    'const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="ratings-"+r+".json";l.click();m.textContent="Saved ratings-"+r+".json";};</script>')
 print(json.dumps(metrics, indent=1))

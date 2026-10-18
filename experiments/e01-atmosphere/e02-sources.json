@@ -1,0 +1,258 @@
+{
+ "experiment": "E02-st-george-terrain-data",
+ "attribution": "Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics, and the GIS User Community) \u00b7 Elevation: AWS Terrarium (Mapzen / Linux Foundation; USGS 3DEP, SRTM et al.)",
+ "licenceNote": "Esri World Imagery tiles may be displayed with attribution but not redistributed; derived files stay in the gitignored data/ folder. Terrarium is open data.",
+ "inner": {
+  "bbox": {
+   "west": -113.72,
+   "south": 37,
+   "east": -113.32,
+   "north": 37.28
+  },
+  "grid": 129,
+  "bytes": {
+   "terrain.jpg": 430593,
+   "terrain.json": 123166
+  }
+ },
+ "layers": {
+  "ring": {
+   "bbox": {
+    "west": -114.32000000000001,
+    "east": -112.71999999999998,
+    "south": 36.58,
+    "north": 37.7
+   },
+   "colourMatch": {
+    "method": "per-channel mean/std transfer in sRGB, ring overlap -> inner terrain.jpg",
+    "gain": [
+     1.052,
+     1.097,
+     1.058
+    ],
+    "offset": [
+     -41.9,
+     -13.0,
+     12.6
+    ]
+   },
+   "extentKm": [
+    142.0,
+    123.8
+   ],
+   "imagery": {
+    "zoom": 10,
+    "tiles": 30,
+    "downloadBytes": 474097,
+    "texturePx": [
+     1165,
+     1023
+    ],
+    "metresPerPixel": 121.9,
+    "urls": [
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/396/186",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/396/187",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/396/188",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/396/189",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/396/190",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/396/191",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/397/186",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/397/187",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/397/188",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/397/189",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/397/190",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/397/191",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/398/186",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/398/187",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/398/188",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/398/189",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/398/190",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/398/191",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/399/186",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/399/187",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/399/188",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/399/189",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/399/190",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/399/191",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/400/186",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/400/187",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/400/188",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/400/189",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/400/190",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/10/400/191"
+    ]
+   },
+   "elevation": {
+    "zoom": 9,
+    "tiles": 9,
+    "downloadBytes": 678467,
+    "grid": 129,
+    "spacingM": 1109.4,
+    "urls": [
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/93/198.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/94/198.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/95/198.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/93/199.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/94/199.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/95/199.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/93/200.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/94/200.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/9/95/200.png"
+    ]
+   },
+   "files": {
+    "terrain.jpg": {
+     "bytes": 354586,
+     "sha256": "0dba12d2d5f7559cf386cd53d73cca1e78b753212e1d57d43d7bc5803e0ef988"
+    },
+    "terrain.json": {
+     "bytes": 129645,
+     "sha256": "ba8108022ec3180952abdd4ca2bfa59153b1460a4b45db23561a6a910e61f779"
+    }
+   },
+   "addedBytes": 484231
+  },
+  "snow-canyon": {
+   "bbox": {
+    "west": -113.675,
+    "east": -113.595,
+    "south": 37.165,
+    "north": 37.235
+   },
+   "colourMatch": null,
+   "extentKm": [
+    7.1,
+    7.7
+   ],
+   "imagery": {
+    "zoom": 15,
+    "tiles": 72,
+    "downloadBytes": 1295877,
+    "texturePx": [
+     1864,
+     2048
+    ],
+    "metresPerPixel": 3.8,
+    "urls": [
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12727/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12728/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12729/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12730/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12731/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12732/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12733/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12734/6044",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6037",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6038",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6039",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6040",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6041",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6042",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6043",
+     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/12735/6044"
+    ]
+   },
+   "elevation": {
+    "zoom": 14,
+    "tiles": 25,
+    "downloadBytes": 2595445,
+    "grid": 257,
+    "spacingM": 27.7,
+    "urls": [
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3018/6363.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3019/6363.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3020/6363.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3021/6363.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3022/6363.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3018/6364.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3019/6364.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3020/6364.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3021/6364.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3022/6364.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3018/6365.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3019/6365.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3020/6365.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3021/6365.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3022/6365.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3018/6366.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3019/6366.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3020/6366.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3021/6366.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3022/6366.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3018/6367.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3019/6367.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3020/6367.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3021/6367.png",
+     "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/14/3022/6367.png"
+    ]
+   },
+   "files": {
+    "terrain.jpg": {
+     "bytes": 1457509,
+     "sha256": "6670f337eb1fa92381af4cd6f102a87dcb10649c1f613dbd18ea48d1ca0f4d01"
+    },
+    "terrain.json": {
+     "bytes": 512643,
+     "sha256": "39935c741c5b0f7e866090e82846bc493cc0373c900a658afa87908eb6ed489e"
+    }
+   },
+   "addedBytes": 1970152
+  }
+ }
+}

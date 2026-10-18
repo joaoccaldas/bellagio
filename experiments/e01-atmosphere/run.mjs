@@ -2,8 +2,10 @@
 //   node experiments/e01-atmosphere/run.mjs <baseline-worktree> <out-dir>
 // A = baseline worktree (main 9b24923, lit terrain, FogExp2 4e-5)
 // B = this branch unchanged (map-mode terrain, FogExp2 8e-6)
-// C/D/E = this branch with atmosphere.js injected at request time; the
-// published world source is never modified.
+// C–F = this branch with atmosphere.js injected at request time; G/H (E02) the
+// same, adding terrain-data.js layers. The published world source is never modified.
+// E01_VARIANTS=B,G,H selects variants; per view the run also records WebGL
+// texture and buffer bytes uploaded (texStorage2D counts the full mip chain).
 // A capture is accepted only after the world reports real terrain, the
 // requested place is current and two frames 600 ms apart are identical.
 import { spawn } from 'node:child_process';
@@ -21,7 +23,8 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const VIEWS = ['overview', 'snow_canyon'];
 const VARIANTS = [
   { id: 'A', port: 8731, inject: false }, { id: 'B', port: 8732, inject: false },
-  { id: 'C', port: 8732, inject: true }, { id: 'D', port: 8732, inject: true }, { id: 'E', port: 8732, inject: true }, { id: 'F', port: 8732, inject: true }
+  { id: 'C', port: 8732, inject: true }, { id: 'D', port: 8732, inject: true }, { id: 'E', port: 8732, inject: true }, { id: 'F', port: 8732, inject: true },
+  { id: 'G', port: 8732, inject: true }, { id: 'H', port: 8732, inject: true }
 ];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const servers = [[8731, baseRoot], [8732, branchRoot]].map(([port, dir]) =>
@@ -34,6 +37,10 @@ process.on('exit', cleanup);
 
 const INSTRUMENT = `(()=>{const s={draws:0,ready:null};window.__e01=s;
 for(const C of [WebGLRenderingContext,WebGL2RenderingContext])for(const n of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced','drawRangeElements']){const f=C.prototype[n];if(f)C.prototype[n]=function(...a){s.draws++;return f.apply(this,a)}}
+const gb=s.gl={texBytes:0,bufBytes:0,textures:0};const wrap=(n,fn)=>{for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const f=C.prototype[n];if(f)C.prototype[n]=function(...a){fn(a);return f.apply(this,a)}}};
+wrap('texStorage2D',a=>{let w=a[3],h=a[4];gb.textures++;for(let l=0;l<a[1];l++){gb.texBytes+=w*h*4;w=Math.max(1,w>>1);h=Math.max(1,h>>1)}});
+wrap('texImage2D',a=>{if(a[1]!==0)return;const w=a.length>=9?a[3]:(a[5]&&(a[5].width||a[5].videoWidth)),h=a.length>=9?a[4]:(a[5]&&(a[5].height||a[5].videoHeight));if(w&&h){gb.textures++;gb.texBytes+=w*h*4}});
+wrap('bufferData',a=>{gb.bufBytes+=typeof a[1]==='number'?a[1]:(a[1]?.byteLength||0)});
 addEventListener('caldas-world-ready',e=>{s.ready=e.detail});
 s.gpu=()=>{const g=document.createElement('canvas').getContext('webgl2');const x=g&&g.getExtension('WEBGL_debug_renderer_info');return x?g.getParameter(x.UNMASKED_RENDERER_WEBGL):'unknown'};
 s.sample=n=>new Promise(res=>{const dt=[],dc=[];let last=performance.now(),k=0;s.draws=0;const step=t=>{dt.push(t-last);dc.push(s.draws);s.draws=0;last=t;if(++k<n)requestAnimationFrame(step);else res({dt:dt.slice(15),dc:dc.slice(15)})};requestAnimationFrame(step)});})()`;
@@ -45,7 +52,7 @@ function inject(src, id) {
   if (!src.includes(a) || !src.includes(b) || !src.includes(t)) throw new Error('Injection anchors missing: candidate source changed');
   return src.replace(a, `${a}\nimport {applyAtmosphere} from '../../experiments/e01-atmosphere/atmosphere.js';\nconst __atm=applyAtmosphere(THREE,'${id}');window.__e01.variant=__atm.variant;`)
     .replace(b, 'scene.background=__atm.background();scene.fog=__atm.fog();')
-    .replace(t, `${t}__atm.afterTerrain?.(scene);`);
+    .replace(t, `${t}await __atm.afterTerrain?.(scene,geo);`);
 }
 
 async function connect(wsUrl) {
@@ -77,8 +84,9 @@ async function runVariant(v) {
   const t0 = Date.now();
   while (!(await evaluate(c, 'window.__e01&&window.__e01.ready')) && Date.now() - t0 < 60000) await sleep(250);
   const ready = await evaluate(c, 'window.__e01.ready');
-  const result = { variant: v.id, ready, readyMs: Date.now() - t0, gpu: await evaluate(c, 'window.__e01.gpu()'), atmosphere: await evaluate(c, 'window.__e01.variant||null'), edgeColour: await evaluate(c, 'window.__e01.edgeColour||null'), errors, views: {} };
+  const result = { variant: v.id, ready, readyMs: Date.now() - t0, gpu: await evaluate(c, 'window.__e01.gpu()'), atmosphere: await evaluate(c, 'window.__e01.variant||null'), edgeColour: await evaluate(c, 'window.__e01.edgeColour||null'), extra: await evaluate(c, 'window.__e01.extra||null'), errors, views: {} };
   if (!ready?.terrainAvailable && v.id !== 'A') throw new Error(`${v.id}: real terrain not reported`);
+  if (['G', 'H'].includes(v.id) && !result.extra) throw new Error(`${v.id}: E02 layer not reported`);
   for (const view of VIEWS) {
     await evaluate(c, `document.querySelector('.cw-place[data-id="${view}"]').click()`);
     await sleep(4000);
@@ -91,7 +99,7 @@ async function runVariant(v) {
     for (let i = 0; i < 2; i++) { shots.push(Buffer.from((await c.send('Page.captureScreenshot', { format: 'png' })).data, 'base64')); await sleep(600); }
     const hashes = shots.map(b => createHash('sha256').update(b).digest('hex'));
     const file = `${v.id}-${view}.png`; fs.writeFileSync(path.join(outDir, file), shots[1]);
-    result.views[view] = { file, sha256: hashes[1], settled: hashes[0] === hashes[1], arrival: place === view ? 'verified' : 'unverified-baseline', frameMs: stats(timing.dt), drawCalls: stats(timing.dc) };
+    result.views[view] = { file, sha256: hashes[1], settled: hashes[0] === hashes[1], arrival: place === view ? 'verified' : 'unverified-baseline', frameMs: stats(timing.dt), drawCalls: stats(timing.dc), gl: await evaluate(c, 'window.__e01.gl') };
     await evaluate(c, `document.getElementById('e01-hide')?.remove()`);
   }
   c.close(); await fetch(`http://127.0.0.1:9333/json/close/${t.id}`);

@@ -19,8 +19,13 @@ export const VARIANTS = {
   // F isolates the world-edge defect: B's fog untouched, terrain border
   // dissolves over the outer 12% into the imagery's own mean border colour,
   // which also becomes the horizon. No geometry, no extra draw calls.
-  F: { label: 'B, with terrain edge dissolving into its own border colour', keepFog: true, edgeFade: 0.12 }
+  F: { label: 'B, with terrain edge dissolving into its own border colour', keepFog: true, edgeFade: 0.12 },
+  // E02: data-side fixes, each alone against B (B's fog and colours untouched).
+  G: { label: 'B, with a low-resolution context ring (z10 imagery, z9 elevation) around the bbox', keepFog: true, data: 'ring' },
+  H: { label: 'B, with a high-resolution patch (z15 imagery, z14 elevation) near Snow Canyon only', keepFog: true, data: 'snow-canyon' }
 };
+
+import { contextRing, canyonPatch } from './terrain-data.js';
 
 function borderColour(THREE, image) {
   const n = 128, c = document.createElement('canvas'); c.width = c.height = n;
@@ -56,7 +61,8 @@ export function applyAtmosphere(THREE, id) {
     variant: { id, ...v },
     fog: () => new THREE.FogExp2(0xc08f70, .000008),
     background: () => new THREE.Color(0xb98361),
-    afterTerrain: scene => { window.__e01.edgeColour = edgeDissolve(THREE, scene, v.edgeFade); }
+    afterTerrain: v.data ? async (scene, geo) => { window.__e01.extra = await (v.data === 'ring' ? contextRing : canyonPatch)(THREE, scene, geo); }
+      : scene => { window.__e01.edgeColour = edgeDissolve(THREE, scene, v.edgeFade); }
   };
   const beta0 = 3.912 / v.visibilityM;
   const H = v.scaleHeightM.toFixed(1);

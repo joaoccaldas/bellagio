@@ -1,0 +1,316 @@
+{
+  "standard": "ond.ai/v1",
+  "maxLoc": 499,
+  "files": [
+    {
+      "path": "pack_assets.py",
+      "loc": 20,
+      "sha256": "6315546dc4d34c4e"
+    },
+    {
+      "path": "serve.py",
+      "loc": 93,
+      "sha256": "2ecc8338ae21e7f3"
+    },
+    {
+      "path": "blender/asof.py",
+      "loc": 129,
+      "sha256": "b81683bf31c2ce56"
+    },
+    {
+      "path": "blender/build.py",
+      "loc": 260,
+      "sha256": "e0d30ed2af15ef2a"
+    },
+    {
+      "path": "blender/city.py",
+      "loc": 203,
+      "sha256": "13d5bce05b5ad6fd"
+    },
+    {
+      "path": "blender/common.py",
+      "loc": 188,
+      "sha256": "d1664c13a9b8811b"
+    },
+    {
+      "path": "blender/export_city.py",
+      "loc": 35,
+      "sha256": "c5e103dae4997a64"
+    },
+    {
+      "path": "blender/fountains.py",
+      "loc": 130,
+      "sha256": "8f4992300fc10b13"
+    },
+    {
+      "path": "blender/geo.py",
+      "loc": 455,
+      "sha256": "2a63ba20a9076a5e"
+    },
+    {
+      "path": "blender/geo_2d.py",
+      "loc": 10,
+      "sha256": "c6359c7d359e634f"
+    },
+    {
+      "path": "blender/ground_tex.py",
+      "loc": 25,
+      "sha256": "fc00de1051314dea"
+    },
+    {
+      "path": "blender/grounds.py",
+      "loc": 456,
+      "sha256": "2a0875f7744bb836"
+    },
+    {
+      "path": "blender/grounds_trees.py",
+      "loc": 186,
+      "sha256": "1abc0d1f6b0ce164"
+    },
+    {
+      "path": "blender/interior.py",
+      "loc": 464,
+      "sha256": "13fd7e1e45f7debe"
+    },
+    {
+      "path": "blender/landmarks.py",
+      "loc": 310,
+      "sha256": "5333e69685f33e9c"
+    },
+    {
+      "path": "blender/luxor.py",
+      "loc": 166,
+      "sha256": "ee4d374964ae52ee"
+    },
+    {
+      "path": "blender/mats.py",
+      "loc": 346,
+      "sha256": "046b13ecb3d8e656"
+    },
+    {
+      "path": "blender/penthouse.py",
+      "loc": 476,
+      "sha256": "cefb0af33faefae8"
+    },
+    {
+      "path": "blender/penthouse_wings.py",
+      "loc": 304,
+      "sha256": "b5c872046af99c61"
+    },
+    {
+      "path": "blender/preview.py",
+      "loc": 131,
+      "sha256": "258b3775192f86e4"
+    },
+    {
+      "path": "blender/preview_city.py",
+      "loc": 128,
+      "sha256": "cbe7d16036019330"
+    },
+    {
+      "path": "blender/survey.py",
+      "loc": 183,
+      "sha256": "535debdc368b94e3"
+    },
+    {
+      "path": "blender/textures.py",
+      "loc": 185,
+      "sha256": "c624398ff038e691"
+    },
+    {
+      "path": "blender/tower.py",
+      "loc": 279,
+      "sha256": "bf7350980511033c"
+    },
+    {
+      "path": "blender/trees_from_sat.py",
+      "loc": 65,
+      "sha256": "504214f224575846"
+    },
+    {
+      "path": "experiments/e01-atmosphere/analyze.py",
+      "loc": 102,
+      "sha256": "cda2ead34fe3d47f"
+    },
+    {
+      "path": "experiments/e01-atmosphere/atmosphere.js",
+      "loc": 91,
+      "sha256": "d089d1c36b3db956"
+    },
+    {
+      "path": "experiments/e01-atmosphere/fetch_e02.py",
+      "loc": 130,
+      "sha256": "698d8c26df15cb65"
+    },
+    {
+      "path": "experiments/e01-atmosphere/run.mjs",
+      "loc": 123,
+      "sha256": "38280ac10e784c6b"
+    },
+    {
+      "path": "experiments/e01-atmosphere/terrain-data.js",
+      "loc": 96,
+      "sha256": "27effa0c02157001"
+    },
+    {
+      "path": "experiments/e03-nature-assets/analyze.py",
+      "loc": 65,
+      "sha256": "8a2b49f275abf426"
+    },
+    {
+      "path": "experiments/e03-nature-assets/run.mjs",
+      "loc": 147,
+      "sha256": "91ba8bba0bb017a7"
+    },
+    {
+      "path": "experiments/e03-nature-assets/water.js",
+      "loc": 38,
+      "sha256": "5614dbd2c7cdd24e"
+    },
+    {
+      "path": "luxor/tools/fetch.py",
+      "loc": 33,
+      "sha256": "78221af695dd69d7"
+    },
+    {
+      "path": "luxor/tools/fetch_city.py",
+      "loc": 195,
+      "sha256": "41a3c252a24888f1"
+    },
+    {
+      "path": "scripts/validate_governance.py",
+      "loc": 61,
+      "sha256": "1ee2ea3d33fdc303"
+    },
+    {
+      "path": "tests/terrain-contract.test.mjs",
+      "loc": 23,
+      "sha256": "bf150346fe69a278"
+    },
+    {
+      "path": "tests/test_city_2022.py",
+      "loc": 71,
+      "sha256": "473d139800f8a857"
+    },
+    {
+      "path": "tests/test_room_hub.py",
+      "loc": 80,
+      "sha256": "261a6d304ed31f44"
+    },
+    {
+      "path": "tools/build_geo_world.py",
+      "loc": 86,
+      "sha256": "bed3f306a3e01d54"
+    },
+    {
+      "path": "tools/memory_universe_bridge.py",
+      "loc": 227,
+      "sha256": "23298cb5c2dbcda1"
+    },
+    {
+      "path": "tools/patch_kona_world.py",
+      "loc": 63,
+      "sha256": "8b52ce35ddb6e2db"
+    },
+    {
+      "path": "web/build.mjs",
+      "loc": 37,
+      "sha256": "17b6471e49cb5d72"
+    },
+    {
+      "path": "web/src/fountains.js",
+      "loc": 135,
+      "sha256": "be705f26b4a152c0"
+    },
+    {
+      "path": "web/src/main.js",
+      "loc": 484,
+      "sha256": "435424d9749493b8"
+    },
+    {
+      "path": "web/src/materials.js",
+      "loc": 369,
+      "sha256": "ea12e97f987a67e7"
+    },
+    {
+      "path": "web/src/navigation.js",
+      "loc": 337,
+      "sha256": "e7decfa47616e11d"
+    },
+    {
+      "path": "web/src/penthouse-vault-ui.js",
+      "loc": 393,
+      "sha256": "3d8ac254e01e1b09"
+    },
+    {
+      "path": "web/src/penthouse-vault.js",
+      "loc": 410,
+      "sha256": "d418da44c28149f8"
+    },
+    {
+      "path": "web/src/places.js",
+      "loc": 81,
+      "sha256": "53f5d1e711aca7f8"
+    },
+    {
+      "path": "world-runtime/core.js",
+      "loc": 108,
+      "sha256": "843d91ddd414b92c"
+    },
+    {
+      "path": "world-runtime/geo-terrain.js",
+      "loc": 66,
+      "sha256": "886045f1c75dba53"
+    },
+    {
+      "path": "world-runtime/personal-vault-layer.js",
+      "loc": 483,
+      "sha256": "1344957534c68bc4"
+    },
+    {
+      "path": "world-runtime/places.js",
+      "loc": 74,
+      "sha256": "301c48ccfea2c5da"
+    },
+    {
+      "path": "worlds/dubai/dubai-asof-2020.js",
+      "loc": 262,
+      "sha256": "de870022e50f93bb"
+    },
+    {
+      "path": "worlds/dubai/dubai-coastal-skyline.js",
+      "loc": 152,
+      "sha256": "63cf7d274a750a23"
+    },
+    {
+      "path": "worlds/dubai/dubai-landmarks.js",
+      "loc": 385,
+      "sha256": "defe22d9a2df15ce"
+    },
+    {
+      "path": "worlds/dubai/dubai-race-703.js",
+      "loc": 290,
+      "sha256": "60ec4232a50094b4"
+    },
+    {
+      "path": "worlds/dubai/dubai-urban-fabric.js",
+      "loc": 227,
+      "sha256": "b4e86424b2122300"
+    },
+    {
+      "path": "worlds/nice/nice-landmarks.js",
+      "loc": 101,
+      "sha256": "d3797c1402cedc95"
+    },
+    {
+      "path": "worlds/salvador/salvador-landmarks.js",
+      "loc": 220,
+      "sha256": "ab98314731c91578"
+    },
+    {
+      "path": "worlds/st-george/st-george-landmarks.js",
+      "loc": 117,
+      "sha256": "ebf5b19a43899d6f"
+    }
+  ]
+}

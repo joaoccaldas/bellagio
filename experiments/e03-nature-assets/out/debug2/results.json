@@ -1,0 +1,768 @@
+{
+  "experiment": "E03-nature-assets",
+  "at": "2026-10-18T12:49:31.738Z",
+  "rounds": 1,
+  "viewport": "1440x900@1x",
+  "chrome": "Chrome/155.0.8059.80",
+  "three": "0.186.1",
+  "inputs": {
+    "glb/paving_field_dry.glb": "588e2e75bff53be0241dac829b0d170187b5f018faa6fed324ebec2f656972f3",
+    "glb/paving_field_wet.glb": "571ae64a619da8d07c3e92e1be38088f7ed07ac196cf87c5316630ec4f65c073",
+    "glb/platane_s19_lod0.glb": "5acdf5dc6dbffcd659d113db1efe3edfba389324e0aab583338eeb6dcb49ab57",
+    "glb/platane_s19_lod1.glb": "7d2679d9baf8b6079e7bbbeca65dd6ca87eb3beb368b199e9d4dd7fba8cf65a3",
+    "glb/platane_s19_lod2.glb": "9aa91134231ffd698653499a74468d2ee0b6980d53db63b149cea54627403837",
+    "glb/platane_s31_lod0.glb": "3d7cdab05bd8f1ee7119a53bcfc62a042e4f718a778ddba6bf80f5fc0aa6f562",
+    "glb/platane_s31_lod1.glb": "d7862bd88d3ce980b6dc5a823e6ad775033e6286c5f06ee67e1b156949a982e2",
+    "glb/platane_s31_lod2.glb": "dfc7af0600c0f345b3270c9ced5076ad68e16c9f78485334a8316a8aae820bfc",
+    "glb/platane_s7_lod0.glb": "4296003b09ce05a078a334cb671e35a4eed640f1ee2e54ed699d9985e47412fe",
+    "glb/platane_s7_lod1.glb": "d337eafcb06348499e37583414292f20340374435b0e4e18e5df1074359cd31f",
+    "glb/platane_s7_lod2.glb": "ac0e687819d128bbe55eb15c7620fa333a1ed9c4acaf4b016ebf69ab8a7ef65b",
+    "glb/tree_platane.glb": "20bb6ed6416e87ac3f8ac58f09ee3fda5d2f373f3fa9f3bf4d4ad2723fa891d5",
+    "glb/water_surface_tile.glb": "24d417a0ef4f9fcc064a7c3ea17480a11e3616f4cb38d47bdb295e0704748798",
+    "variants/paving_field_dry_wet.glb": "7df7ee3aef328766f31503f7d5eb58607e0e3663910062075dab196ca59559cc",
+    "grove.html": "b605747cccf0f85871ca378e46c5e066af4910e99472c12ae7b458d95f190717",
+    "paving.html": "b20302fbe591d3b5b90fdde113929d10b9fe3c3b530fd2fb4a23a225ed0535b7",
+    "water.js": "3e6d48028912a959eaf1ec775af233d1844d5f1f0ad9cd49cdc5c4843cac564f",
+    "run.mjs": "b381d5e4c248192a68aac62f7e85cf9ea51fb7aca844efd44ed759b55382b145",
+    "worlds/nice/index.html": "32ad30178501194ebe995bb7ce1ca1cdb21f831afb705b248de3e67cc153b4ae"
+  },
+  "results": [
+    {
+      "round": 1,
+      "suite": "paving",
+      "variant": "P0",
+      "ready": {
+        "variant": "P0",
+        "file": "/glb/paving_field_dry.glb"
+      },
+      "readyMs": 905,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": null,
+      "errors": [],
+      "views": {
+        "stand": {
+          "lod": "stand",
+          "file": "paving-P0-stand.png",
+          "sha256": "647e5b1707bc81bc1921e2b662e59b6fc2f258657f199e43e394d94ac8ef7d54",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.099999999999909,
+            "p95": 3.199999999999818,
+            "mean": 1.368771929824562
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 15030640,
+            "bufBytes": 35544,
+            "textures": 19
+          },
+          "info": {
+            "render": {
+              "frame": 3134,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 7
+            },
+            "glbBytes": 1326348,
+            "file": "/glb/paving_field_dry.glb"
+          }
+        },
+        "oblique": {
+          "lod": "oblique",
+          "file": "paving-P0-oblique.png",
+          "sha256": "b4ec622215c594c46dadb2d55524281168f7125963ecdecd14012c49fcd4b1af",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2000000000007276,
+            "p95": 2.4000000000005457,
+            "mean": 1.4175438596491228
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 15030640,
+            "bufBytes": 35544,
+            "textures": 19
+          },
+          "info": {
+            "render": {
+              "frame": 6284,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 7
+            },
+            "glbBytes": 1326348,
+            "file": "/glb/paving_field_dry.glb"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "suite": "paving",
+      "variant": "P1",
+      "ready": {
+        "variant": "P1",
+        "file": "/glb/paving_field_dry.glb"
+      },
+      "readyMs": 265,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": null,
+      "errors": [],
+      "views": {
+        "stand": {
+          "lod": "stand",
+          "file": "paving-P1-stand.png",
+          "sha256": "1c5ac3a6b287b1942468ad7397b85a6fb9826ccdbf949fdbe986656c669e32d3",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2000000000000455,
+            "p95": 2.5,
+            "mean": 1.5575438596491231
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 15030640,
+            "bufBytes": 35544,
+            "textures": 19
+          },
+          "info": {
+            "render": {
+              "frame": 3376,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 7
+            },
+            "glbBytes": 1326348,
+            "file": "/glb/paving_field_dry.glb"
+          }
+        },
+        "oblique": {
+          "lod": "oblique",
+          "file": "paving-P1-oblique.png",
+          "sha256": "717cf9424b7d8299d3932baf70bfd3d834c1c29b1a1c524e3b04795aea16227a",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.199999999999818,
+            "p95": 2.4000000000005457,
+            "mean": 1.3578947368421053
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 15030640,
+            "bufBytes": 35544,
+            "textures": 19
+          },
+          "info": {
+            "render": {
+              "frame": 6295,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 7
+            },
+            "glbBytes": 1326348,
+            "file": "/glb/paving_field_dry.glb"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "suite": "paving",
+      "variant": "P2",
+      "ready": {
+        "variant": "P2",
+        "file": "/glb/paving_field_wet.glb"
+      },
+      "readyMs": 264,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": null,
+      "errors": [],
+      "views": {
+        "stand": {
+          "lod": "stand",
+          "file": "paving-P2-stand.png",
+          "sha256": "bb355f2005951d07eb0a07554736f5fefa4b1715f610c97c4aa5d3f52f7936d5",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 0.09999999999990905,
+            "p95": 2.2000000000000455,
+            "mean": 0.1824561403508772
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 20623044,
+            "bufBytes": 35544,
+            "textures": 20
+          },
+          "info": {
+            "render": {
+              "frame": 2825,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 8
+            },
+            "glbBytes": 1301112,
+            "file": "/glb/paving_field_wet.glb"
+          }
+        },
+        "oblique": {
+          "lod": "oblique",
+          "file": "paving-P2-oblique.png",
+          "sha256": "7db3317a4b2febeeab0464d7cf7d2d8d5e66f909053bf80e1add7e4f2f9abd1c",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.199999999999818,
+            "p95": 2.4000000000005457,
+            "mean": 1.2708771929824556
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 20623044,
+            "bufBytes": 35544,
+            "textures": 20
+          },
+          "info": {
+            "render": {
+              "frame": 5869,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 8
+            },
+            "glbBytes": 1301112,
+            "file": "/glb/paving_field_wet.glb"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "suite": "paving",
+      "variant": "P3",
+      "ready": {
+        "variant": "P3",
+        "file": "/variants/paving_field_dry_wet.glb"
+      },
+      "readyMs": 267,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": null,
+      "errors": [],
+      "views": {
+        "stand": {
+          "lod": "stand",
+          "file": "paving-P3-stand.png",
+          "sha256": "bb355f2005951d07eb0a07554736f5fefa4b1715f610c97c4aa5d3f52f7936d5",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2000000000000455,
+            "p95": 2.400000000000091,
+            "mean": 1.2778947368421054
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 20623044,
+            "bufBytes": 35544,
+            "textures": 20
+          },
+          "info": {
+            "render": {
+              "frame": 3468,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 8
+            },
+            "glbBytes": 2599440,
+            "file": "/variants/paving_field_dry_wet.glb"
+          }
+        },
+        "oblique": {
+          "lod": "oblique",
+          "file": "paving-P3-oblique.png",
+          "sha256": "7db3317a4b2febeeab0464d7cf7d2d8d5e66f909053bf80e1add7e4f2f9abd1c",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2000000000007276,
+            "p95": 2.4000000000005457,
+            "mean": 1.4087719298245613
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 19,
+            "p95": 19,
+            "mean": 19
+          },
+          "triangles": {
+            "n": 285,
+            "median": 2280,
+            "p95": 2280,
+            "mean": 2280
+          },
+          "gl": {
+            "texBytes": 20623044,
+            "bufBytes": 35544,
+            "textures": 20
+          },
+          "info": {
+            "render": {
+              "frame": 6113,
+              "calls": 19,
+              "triangles": 2280,
+              "points": 0,
+              "lines": 0
+            },
+            "memory": {
+              "geometries": 13,
+              "textures": 8
+            },
+            "glbBytes": 2599440,
+            "file": "/variants/paving_field_dry_wet.glb"
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "suite": "water",
+      "variant": "B",
+      "ready": {
+        "id": "nice",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "places": 10
+      },
+      "readyMs": 517,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": null,
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "water-B-overview.png",
+          "sha256": "a30eaf3c1fc55a0da7f6a7868afa318fd49c7e3c766b9c833f8061c739f37d79",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 0.1000000000003638,
+            "p95": 2.399999999999636,
+            "mean": 1.3280701754385964
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 45,
+            "p95": 45,
+            "mean": 45
+          },
+          "triangles": {
+            "n": 285,
+            "median": 37860,
+            "p95": 37860,
+            "mean": 37860
+          },
+          "gl": {
+            "texBytes": 8617356,
+            "bufBytes": 887312,
+            "textures": 8
+          },
+          "info": null
+        },
+        "ponchettes": {
+          "file": "water-B-ponchettes.png",
+          "sha256": "75157e9828b83b108980c0abbb98219304d190716ba909f5e7d2a430528319ad",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2999999999992724,
+            "p95": 2.5,
+            "mean": 1.449122807017544
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 34,
+            "p95": 34,
+            "mean": 34
+          },
+          "triangles": {
+            "n": 285,
+            "median": 35408,
+            "p95": 35408,
+            "mean": 35408
+          },
+          "gl": {
+            "texBytes": 8617356,
+            "bufBytes": 887312,
+            "textures": 8
+          },
+          "info": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "suite": "water",
+      "variant": "W0",
+      "ready": {
+        "id": "nice",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "places": 10
+      },
+      "readyMs": 769,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": {
+        "seaY": 2.3600000000000003,
+        "variant": "W0"
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "water-W0-overview.png",
+          "sha256": "53f8da28764935799da2fdf86d560d146d71b4c51ca7d451ad496e86cf9a0497",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 0.8000000000001819,
+            "p95": 2.5,
+            "mean": 1.2157894736842105
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 46,
+            "p95": 46,
+            "mean": 46
+          },
+          "triangles": {
+            "n": 285,
+            "median": 37862,
+            "p95": 37862,
+            "mean": 37862
+          },
+          "gl": {
+            "texBytes": 8617356,
+            "bufBytes": 887452,
+            "textures": 8
+          },
+          "info": null
+        },
+        "ponchettes": {
+          "file": "water-W0-ponchettes.png",
+          "sha256": "190b9cdfde438923641e9ff8fc874a83cbb6dea3b7d7887b72afb94d189d6bd4",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.1999999999989086,
+            "p95": 2.5,
+            "mean": 1.2922807017543834
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 35,
+            "p95": 35,
+            "mean": 35
+          },
+          "triangles": {
+            "n": 285,
+            "median": 35410,
+            "p95": 35410,
+            "mean": 35410
+          },
+          "gl": {
+            "texBytes": 8617356,
+            "bufBytes": 887452,
+            "textures": 8
+          },
+          "info": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "suite": "water",
+      "variant": "W1",
+      "ready": {
+        "id": "nice",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "places": 10
+      },
+      "readyMs": 645,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": {
+        "seaY": 2.3600000000000003,
+        "variant": "W1"
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "water-W1-overview.png",
+          "sha256": "d2197ea165c596ba4fa38845eb4f39b3289d6c0dbe3a084049d7076da7acc40b",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.300000000000182,
+            "p95": 2.699999999999818,
+            "mean": 1.5277192982456127
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 46,
+            "p95": 46,
+            "mean": 46
+          },
+          "triangles": {
+            "n": 285,
+            "median": 37862,
+            "p95": 37862,
+            "mean": 37862
+          },
+          "gl": {
+            "texBytes": 15072652,
+            "bufBytes": 895292,
+            "textures": 12
+          },
+          "info": null
+        },
+        "ponchettes": {
+          "file": "water-W1-ponchettes.png",
+          "sha256": "513bfc2fb9905f1edb3be0d0a9ff6476e0635cd6213b7550808ee373e8dda499",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.1999999999989086,
+            "p95": 2.600000000000364,
+            "mean": 1.3361403508771905
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 35,
+            "p95": 35,
+            "mean": 35
+          },
+          "triangles": {
+            "n": 285,
+            "median": 35410,
+            "p95": 35410,
+            "mean": 35410
+          },
+          "gl": {
+            "texBytes": 15072652,
+            "bufBytes": 895292,
+            "textures": 12
+          },
+          "info": null
+        }
+      }
+    },
+    {
+      "round": 1,
+      "suite": "water",
+      "variant": "W2",
+      "ready": {
+        "id": "nice",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "places": 10
+      },
+      "readyMs": 592,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "waterInfo": {
+        "seaY": 2.3600000000000003,
+        "variant": "W2"
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "water-W2-overview.png",
+          "sha256": "0f92a0d621ef64e3498f547d8396b67a03327c831f8c4ede16a16a7a23b34992",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 1.4000000000005457,
+            "p95": 2.5,
+            "mean": 1.2263157894736842
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 47,
+            "p95": 47,
+            "mean": 47
+          },
+          "triangles": {
+            "n": 285,
+            "median": 37864,
+            "p95": 37864,
+            "mean": 37864
+          },
+          "gl": {
+            "texBytes": 15072652,
+            "bufBytes": 895292,
+            "textures": 12
+          },
+          "info": null
+        },
+        "ponchettes": {
+          "file": "water-W2-ponchettes.png",
+          "sha256": "7c31f3567e3a7a331e4b0112af93ee1b39e56e8695b3281aadade7e65fef137b",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.1999999999989086,
+            "p95": 2.5,
+            "mean": 1.3428070175438622
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 36,
+            "p95": 36,
+            "mean": 36
+          },
+          "triangles": {
+            "n": 285,
+            "median": 35412,
+            "p95": 35412,
+            "mean": 35412
+          },
+          "gl": {
+            "texBytes": 15072652,
+            "bufBytes": 895292,
+            "textures": 12
+          },
+          "info": null
+        }
+      }
+    }
+  ]
+}

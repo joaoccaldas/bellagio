@@ -1,15 +1,10 @@
-# Temporary bakes and test outputs
-renders/
-out/
-out_test/
 node_modules/
-.DS_Store
-*.pyc
+web/node_modules/
+web/dist/
 __pycache__/
-
-# Local default output of web/build.mjs; CI builds into _site
-web/worlds-dist/
-web/dist/luxor.html
-
-# E02 derived terrain data (Esri imagery is not redistributable)
-experiments/e01-atmosphere/data/
+*.pyc
+.DS_Store
+.env
+*personal*.json
+assets/vault-vegas/
+assets/vault-media/

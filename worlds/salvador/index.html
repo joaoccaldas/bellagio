@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#06131c">
+<title>Salvador &amp; Bahia 1990s–2023 · Caldas Worlds</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#06131c;color:#fff;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.caption{position:fixed;z-index:4;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));max-width:640px;pointer-events:none;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,rgba(6,19,28,.82),rgba(6,19,28,.12));padding:16px;border-radius:14px;border:1px solid rgba(56,189,248,.2)}
+.caption h1{font-size:clamp(26px,6vw,46px);margin:0 0 5px;line-height:.96}.caption p{margin:0;color:#d9f2f7;font-size:12px;line-height:1.42}.hint{margin-top:7px;font-size:10px;color:#fde047}.attr{margin-top:5px;font-size:9px;color:#94a3b8}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Interactive Salvador da Bahia &amp; Guarajuba 3D world"></canvas>
+<div class="caption">
+  <h1 id="placeTitle">Salvador · Bahia 1990s &amp; 2023</h1>
+  <p id="placeText">Pelourinho colonial sobrados, Elevador Lacerda, Farol da Barra, 1990s Rede Manchete CRT Locadora, and your 31 real Bahia Strava GPS ocean swims &amp; coastal runs.</p>
+  <div class="hint">Click any 3D GPS ribbon, Gmail beacon, or photo monolith · Drag to orbit · Places to travel</div>
+  <div class="attr">Sovereign Memory Universe · Biometric Touch ID Vault · Zero personal data in Git</div>
+</div>
+<script type="importmap">{"imports":{"three":"https://esm.sh/three@0.160.0","three/":"https://esm.sh/three@0.160.0/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { detectDevice, installWorldNav, installResize, createFrameLoop, markWorldReady } from '../../world-runtime/core.js';
+import { installPlacesPanel, flyCamera, saveCanvasView } from '../../world-runtime/places.js';
+import { localMeters } from '../../world-runtime/geo-terrain.js';
+import { installPersonalVaultLayer } from '../../world-runtime/personal-vault-layer.js';
+import { buildSalvador3DLandmarks } from './salvador-landmarks.js';
+
+const { coarse } = detectDevice();
+const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: !coarse, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0b1d2e);
+scene.fog = new THREE.FogExp2(0x122b3d, 0.000018);
+
+const camera = new THREE.PerspectiveCamera(46, 1, 2, 160000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 20;
+controls.maxDistance = 85000;
+controls.maxPolarAngle = Math.PI * 0.492;
+controls.screenSpacePanning = true;
+
+scene.add(new THREE.HemisphereLight(0xffe8c2, 0x0b2938, 1.85));
+const sun = new THREE.DirectionalLight(0xffb86c, 4.2);
+sun.position.set(-14000, 18000, 12000);
+scene.add(sun);
+
+const CENTER = { lat: -12.9749, lon: -38.5115 };
+const geo = {
+  center: CENTER,
+  toWorld(lat, lon, y = 0) {
+    const [x, n] = localMeters(lat, lon, CENTER);
+    return new THREE.Vector3(x, y, -n);
+  }
+};
+
+const P = {
+  pelourinho: { label: 'Pelourinho & Elevador Lacerda', description: '72m Art Deco elevator, Mercado Modelo & baroque sobrados', lat: -12.9747, lon: -38.5132 },
+  locadora_90s: { label: '1990s Rede Manchete CRT Shrine', description: 'Jaspion, Cavaleiros do Zodíaco & Dragon Ball Z CRT nostalgia', lat: -12.9747, lon: -38.5122 },
+  barra: { label: 'Farol da Barra & Forte 1698', description: 'Iconic striped lighthouse & Baía de Todos-os-Santos headland', lat: -13.0103, lon: -38.5329 },
+  orla_run: { label: 'Orla de Salvador (7.57 km GPS Run)', description: 'March 14, 2023 Afternoon & Evening Strava GPS runs', lat: -12.9749, lon: -38.5115 },
+  guarajuba: { label: 'Casa das Ondas · Guarajuba', description: 'March & Aug 2023 5.21 km & 4.51 km Atlantic swims + 11.4 km runs', lat: -12.6410, lon: -38.0570 },
+  camacari_run: { label: 'Camaçari Night Run Corridor', description: 'March 2023 11.41 km & 9.18 km coastal GPS runs', lat: -12.6535, lon: -38.0735 }
+};
+
+let cancelFlight = null, vaultSys = null, landmarksSys = null;
+
+function marker(pos, color = 0x10b981, height = 110) {
+  const g = new THREE.Group();
+  g.position.copy(pos);
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, height, 10), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.45, depthWrite: false }));
+  beam.position.y = height / 2;
+  g.add(beam);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(38, 4.5, 8, 28), new THREE.MeshBasicMaterial({ color, toneMapped: false }));
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 4;
+  g.add(ring);
+  scene.add(g);
+  return g;
+}
+
+function destinationView(id) {
+  if (id === 'overview') {
+    const t = geo.toWorld(P.pelourinho.lat, P.pelourinho.lon, 55);
+    return {
+      pos: t.clone().add(new THREE.Vector3(-420, 165, 380)),
+      target: t.clone().add(new THREE.Vector3(110, 15, 0)),
+      title: 'Salvador · Bahia 1990s & 2023',
+      text: 'Elevador Lacerda, Pelourinho colonial sobrados, 1990s CRT Locadora, Farol da Barra, and your 31 real Bahia Strava GPS ocean swims & runs.'
+    };
+  }
+  const p = P[id] || P.pelourinho;
+  const t = geo.toWorld(p.lat, p.lon, id === 'locadora_90s' ? 84 : 28);
+  const offset = id === 'locadora_90s'
+    ? new THREE.Vector3(-95, 22, 65)
+    : id === 'barra'
+      ? new THREE.Vector3(-340, 150, 340)
+      : new THREE.Vector3(-480, 240, 480);
+  return { pos: t.clone().add(offset), target: t, title: p.label, text: p.description };
+}
+
+function goto(id) {
+  const v = destinationView(id);
+  cancelFlight?.();
+  cancelFlight = flyCamera({ camera, controls, toPosition: v.pos, toTarget: v.target, duration: 1.25 });
+  document.querySelector('#placeTitle').textContent = v.title;
+  document.querySelector('#placeText').textContent = v.text;
+  document.body.dataset.place = id;
+}
+
+async function init() {
+  installWorldNav({ href: '../../index.html' });
+  landmarksSys = buildSalvador3DLandmarks(THREE, scene, geo, P);
+  for (const [id, p] of Object.entries(P)) {
+    marker(geo.toWorld(p.lat, p.lon, 6), id === 'guarajuba' ? 0x22d3ee : 0xfacc15, 115);
+  }
+  vaultSys = await installPersonalVaultLayer({
+    THREE, scene, camera, renderer, geo,
+    worldId: 'salvador',
+    dataUrl: '/api/memory-universe/context?world=salvador',
+    onFocusItem: (item, focusPos) => {
+      cancelFlight?.();
+      cancelFlight = flyCamera({ camera, controls, toPosition: focusPos.clone().add(new THREE.Vector3(-420, 240, 420)), toTarget: focusPos, duration: 1.15 });
+      if (item.type === 'strava') {
+        const a = item.data;
+        document.querySelector('#placeTitle').textContent = a.title;
+        document.querySelector('#placeText').textContent = `${a.date} · ${a.distanceKm} km in ${a.durationFormatted} (${a.paceOrSpeed}) · ${a.sampleCount} Bahia GPS points`;
+      } else if (item.type === 'gmail') {
+        document.querySelector('#placeTitle').textContent = item.data.subject;
+        document.querySelector('#placeText').textContent = item.data.summary;
+      } else if (item.type === 'photo') {
+        document.querySelector('#placeTitle').textContent = item.data.label || 'Bahia Vault Photo';
+        document.querySelector('#placeText').textContent = `Captured ${item.data.date} · Guarded under Biometric Touch ID Vault`;
+      }
+    }
+  });
+  const places = [
+    { id: 'overview', label: 'Pelourinho & Lacerda Vista', description: 'Colonial Salvador & Elevador Lacerda' },
+    ...Object.entries(P).map(([id, p]) => ({ id, label: p.label, description: p.description }))
+  ];
+  installPlacesPanel({
+    title: 'Salvador & Bahia places',
+    places,
+    initial: 'overview',
+    onSelect: (p) => goto(p.id),
+    onCapture: () => {
+      renderer.render(scene, camera);
+      return saveCanvasView(renderer.domElement, 'salvador-' + (document.body.dataset.place || 'overview') + '.png');
+    }
+  });
+  goto('overview');
+  markWorldReady({ id: 'salvador', detail: { terrainAvailable: true, kind: 'geo-memory-world', era: '1990s-2023', places: places.length } });
+}
+
+installResize({ renderer, camera, quality: () => (coarse ? 'balanced' : 'high') });
+createFrameLoop((dt, elapsed) => {
+  controls.update();
+  landmarksSys?.update(dt, elapsed);
+  vaultSys?.update(dt, elapsed);
+  renderer.render(scene, camera);
+});
+init();
+</script>
+</body>
+</html>

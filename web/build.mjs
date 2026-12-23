@@ -14,7 +14,7 @@ console.log('app', (app.length / 1e3).toFixed(0), 'kB');
 // derivative through the same build. Local previews need no third-party module CDN.
 const root=path.dirname(here);
 const worldsOut=process.env.WORLDS_OUT_DIR||path.join(here,'worlds-dist');
-for(const id of ['nice','st-george']){
+for(const id of ['nice','st-george','dubai','salvador']){
   const sourceDir=path.join(root,'worlds',id),html=fs.readFileSync(path.join(sourceDir,'index.html'),'utf8');
   const scripts=[...html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)];
   if(scripts.length!==1)throw new Error('Review terrain module contract: '+id);
@@ -24,7 +24,8 @@ for(const id of ['nice','st-george']){
   const page=html.replace(/<script type="importmap">[\s\S]*?<\/script>/,'').replace(scripts[0][0],()=>'<script>'+inline+'</script>');
   const destination=path.join(worldsOut,'worlds',id);fs.mkdirSync(destination,{recursive:true});
   fs.writeFileSync(path.join(destination,'index.html'),page);
-  fs.cpSync(path.join(sourceDir,'geo'),path.join(destination,'geo'),{recursive:true});
+  const geoDir=path.join(sourceDir,'geo');
+  if(fs.existsSync(geoDir))fs.cpSync(geoDir,path.join(destination,'geo'),{recursive:true});
   console.log('native terrain',id,(inline.length/1e3).toFixed(0)+'kB');
 }
 let portal=fs.readFileSync(path.join(root,'portal/index.html'),'utf8');

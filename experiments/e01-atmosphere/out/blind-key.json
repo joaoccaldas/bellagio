@@ -1,0 +1,94 @@
+{
+  "seed": 20261018,
+  "e02Seed": 20261019,
+  "pairs": [
+    {
+      "pair": "P01",
+      "view": "overview",
+      "left": "B",
+      "right": "A"
+    },
+    {
+      "pair": "P02",
+      "view": "overview",
+      "left": "B",
+      "right": "C"
+    },
+    {
+      "pair": "P03",
+      "view": "overview",
+      "left": "B",
+      "right": "D"
+    },
+    {
+      "pair": "P04",
+      "view": "overview",
+      "left": "B",
+      "right": "E"
+    },
+    {
+      "pair": "P05",
+      "view": "overview",
+      "left": "F",
+      "right": "B"
+    },
+    {
+      "pair": "P06",
+      "view": "snow_canyon",
+      "left": "B",
+      "right": "A"
+    },
+    {
+      "pair": "P07",
+      "view": "snow_canyon",
+      "left": "B",
+      "right": "C"
+    },
+    {
+      "pair": "P08",
+      "view": "snow_canyon",
+      "left": "B",
+      "right": "D"
+    },
+    {
+      "pair": "P09",
+      "view": "snow_canyon",
+      "left": "B",
+      "right": "E"
+    },
+    {
+      "pair": "P10",
+      "view": "snow_canyon",
+      "left": "B",
+      "right": "F"
+    },
+    {
+      "pair": "P11",
+      "view": "overview",
+      "left": "G",
+      "right": "B",
+      "experiment": "E02"
+    },
+    {
+      "pair": "P12",
+      "view": "overview",
+      "left": "B",
+      "right": "H",
+      "experiment": "E02"
+    },
+    {
+      "pair": "P13",
+      "view": "snow_canyon",
+      "left": "G",
+      "right": "B",
+      "experiment": "E02"
+    },
+    {
+      "pair": "P14",
+      "view": "snow_canyon",
+      "left": "B",
+      "right": "H",
+      "experiment": "E02"
+    }
+  ]
+}

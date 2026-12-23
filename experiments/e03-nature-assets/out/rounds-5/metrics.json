@@ -1,0 +1,638 @@
+{
+ "water-W0-overview": {
+  "draws": 46,
+  "trianglesPerFrame": 37862,
+  "texMB": 8.62,
+  "bufMB": 0.89,
+  "frameMedianOfMedians": 2.1,
+  "frameMedians": [
+   2.1,
+   2,
+   2.2,
+   2.1,
+   2.1
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 4.78,
+  "changedShare": 0.0712,
+  "landSpillShare": 0.0675
+ },
+ "water-W0-ponchettes": {
+  "draws": 35,
+  "trianglesPerFrame": 35410,
+  "texMB": 8.62,
+  "bufMB": 0.89,
+  "frameMedianOfMedians": 2.1,
+  "frameMedians": [
+   2.3,
+   2.1,
+   2.1,
+   2.2,
+   2.1
+  ],
+  "p95Range": [
+   2.5,
+   3.1
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 9.27,
+  "changedShare": 0.2559,
+  "landSpillShare": 0.0097
+ },
+ "grove-T3-park": {
+  "draws": 7,
+  "trianglesPerFrame": 441362,
+  "texMB": 0.0,
+  "bufMB": 0.34,
+  "frameMedianOfMedians": 2.2,
+  "frameMedians": [
+   2.1,
+   2.2,
+   1.8,
+   2.4,
+   2.3
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 7.77,
+  "skyShare": 0.4132,
+  "lodCounts": {
+   "0": 0,
+   "1": 0,
+   "2": 180
+  },
+  "geometryMB": 0.3,
+  "instanceKB": 23.0,
+  "glbMB": 0.3
+ },
+ "grove-T3-eye": {
+  "draws": 7,
+  "trianglesPerFrame": 441362,
+  "texMB": 0.0,
+  "bufMB": 0.37,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.2,
+   2.3,
+   2.2,
+   2.6,
+   2.5
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 9.35,
+  "skyShare": 0.3739,
+  "lodCounts": {
+   "0": 0,
+   "1": 0,
+   "2": 180
+  },
+  "geometryMB": 0.3,
+  "instanceKB": 23.0,
+  "glbMB": 0.3
+ },
+ "paving-P2-stand": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 20.62,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.3,
+   2.3,
+   2.3,
+   2.3,
+   0.1
+  ],
+  "p95Range": [
+   0.3,
+   2.7
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 21.85,
+  "meanLum": 164.4,
+  "highlightShare": 0.0427,
+  "glbMB": 1.3
+ },
+ "paving-P2-oblique": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 20.62,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.3,
+   2.2,
+   2.3,
+   2.4,
+   2.5
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 33.96,
+  "meanLum": 127.6,
+  "highlightShare": 0.0195,
+  "glbMB": 1.3
+ },
+ "grove-T2-park": {
+  "draws": 13,
+  "trianglesPerFrame": 540362,
+  "texMB": 0.0,
+  "bufMB": 1.15,
+  "frameMedianOfMedians": 2.2,
+  "frameMedians": [
+   2.2,
+   0.1,
+   2.3,
+   2.4,
+   2.2
+  ],
+  "p95Range": [
+   0.3,
+   3.7
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 6.81,
+  "skyShare": 0.4132,
+  "lodCounts": {
+   "0": 0,
+   "1": 45,
+   "2": 135
+  },
+  "geometryMB": 1.11,
+  "instanceKB": 23.0,
+  "glbMB": 4.05
+ },
+ "grove-T2-eye": {
+  "draws": 19,
+  "trianglesPerFrame": 692162,
+  "texMB": 0.0,
+  "bufMB": 4.09,
+  "frameMedianOfMedians": 2.7,
+  "frameMedians": [
+   2.3,
+   2.5,
+   2.7,
+   2.7,
+   2.8
+  ],
+  "p95Range": [
+   3.3,
+   5.2
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 2.24,
+  "skyShare": 0.3656,
+  "lodCounts": {
+   "0": 11,
+   "1": 58,
+   "2": 111
+  },
+  "geometryMB": 4.02,
+  "instanceKB": 23.0,
+  "glbMB": 4.05
+ },
+ "water-W2-overview": {
+  "draws": 47,
+  "trianglesPerFrame": 37864,
+  "texMB": 15.07,
+  "bufMB": 0.9,
+  "frameMedianOfMedians": 2.2,
+  "frameMedians": [
+   2.3,
+   2.2,
+   1.5,
+   1.8,
+   2.5
+  ],
+  "p95Range": [
+   2.5,
+   2.8
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 3.73,
+  "changedShare": 0.1054,
+  "landSpillShare": 0.0706
+ },
+ "water-W2-ponchettes": {
+  "draws": 36,
+  "trianglesPerFrame": 35412,
+  "texMB": 15.07,
+  "bufMB": 0.9,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.2,
+   2.3,
+   2.1,
+   2.5,
+   2.4
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 14.72,
+  "changedShare": 0.317,
+  "landSpillShare": 0.0043
+ },
+ "paving-P1-stand": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 15.03,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 0.1,
+  "frameMedians": [
+   2.3,
+   2.1,
+   0.1,
+   0.1,
+   0.1
+  ],
+  "p95Range": [
+   0.3,
+   2.5
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 11.93,
+  "meanLum": 175.8,
+  "highlightShare": 0.0464,
+  "glbMB": 1.33
+ },
+ "paving-P1-oblique": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 15.03,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.2,
+   2.3,
+   2.3,
+   2.5,
+   2.3
+  ],
+  "p95Range": [
+   2.4,
+   2.7
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 16.9,
+  "meanLum": 145.8,
+  "highlightShare": 0.0217,
+  "glbMB": 1.33
+ },
+ "water-B-overview": {
+  "draws": 45,
+  "trianglesPerFrame": 37860,
+  "texMB": 8.62,
+  "bufMB": 0.89,
+  "frameMedianOfMedians": 2.1,
+  "frameMedians": [
+   2.2,
+   2.1,
+   2.1,
+   2.2,
+   2.1
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "changedShare": 0.0,
+  "landSpillShare": 0.0
+ },
+ "water-B-ponchettes": {
+  "draws": 34,
+  "trianglesPerFrame": 35408,
+  "texMB": 8.62,
+  "bufMB": 0.89,
+  "frameMedianOfMedians": 2.1,
+  "frameMedians": [
+   2.1,
+   0.6,
+   2.1,
+   2.4,
+   2.2
+  ],
+  "p95Range": [
+   2.4,
+   2.8
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "changedShare": 0.0,
+  "landSpillShare": 0.0
+ },
+ "paving-P3-stand": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 20.62,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 0.1,
+  "frameMedians": [
+   2.3,
+   0.1,
+   0.1,
+   2.3,
+   0.1
+  ],
+  "p95Range": [
+   0.3,
+   2.7
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 21.85,
+  "meanLum": 164.4,
+  "highlightShare": 0.0427,
+  "glbMB": 2.6
+ },
+ "paving-P3-oblique": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 20.62,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.2,
+   2.3,
+   2.3,
+   2.5,
+   2.3
+  ],
+  "p95Range": [
+   2.4,
+   2.7
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 33.96,
+  "meanLum": 127.6,
+  "highlightShare": 0.0195,
+  "glbMB": 2.6
+ },
+ "grove-T0-park": {
+  "draws": 334,
+  "trianglesPerFrame": 2289674,
+  "texMB": 0.0,
+  "bufMB": 2.92,
+  "frameMedianOfMedians": 4.4,
+  "frameMedians": [
+   3.7,
+   4.4,
+   4.4,
+   4.8,
+   4.8
+  ],
+  "p95Range": [
+   4.8,
+   6.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "skyShare": 0.4131,
+  "lodCounts": {
+   "0": 180,
+   "1": 0,
+   "2": 0
+  },
+  "geometryMB": 2.92,
+  "instanceKB": 0.0,
+  "glbMB": 2.92
+ },
+ "grove-T0-eye": {
+  "draws": 302,
+  "trianglesPerFrame": 2060348,
+  "texMB": 0.0,
+  "bufMB": 2.92,
+  "frameMedianOfMedians": 3.2,
+  "frameMedians": [
+   2.8,
+   3.1,
+   3.2,
+   3.2,
+   3.3
+  ],
+  "p95Range": [
+   4.1,
+   5.1
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "skyShare": 0.3641,
+  "lodCounts": {
+   "0": 180,
+   "1": 0,
+   "2": 0
+  },
+  "geometryMB": 2.92,
+  "instanceKB": 0.0,
+  "glbMB": 2.92
+ },
+ "paving-P0-stand": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 15.03,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 2.2,
+  "frameMedians": [
+   2.3,
+   2.2,
+   0.1,
+   2.2,
+   2.3
+  ],
+  "p95Range": [
+   0.3,
+   2.7
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "meanLum": 177.5,
+  "highlightShare": 0.0,
+  "glbMB": 1.33
+ },
+ "paving-P0-oblique": {
+  "draws": 19,
+  "trianglesPerFrame": 2280,
+  "texMB": 15.03,
+  "bufMB": 0.04,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.2,
+   2.3,
+   2.3,
+   2.5,
+   2.4
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "meanLum": 156.8,
+  "highlightShare": 0.0,
+  "glbMB": 1.33
+ },
+ "water-W3-overview": {
+  "draws": 46,
+  "trianglesPerFrame": 37862,
+  "texMB": 15.07,
+  "bufMB": 0.9,
+  "frameMedianOfMedians": 1.9,
+  "frameMedians": [
+   1.9,
+   1,
+   1.5,
+   2.2,
+   2
+  ],
+  "p95Range": [
+   2.4,
+   2.8
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 2.41,
+  "changedShare": 0.0382,
+  "landSpillShare": 0.0131
+ },
+ "water-W3-ponchettes": {
+  "draws": 35,
+  "trianglesPerFrame": 35410,
+  "texMB": 15.07,
+  "bufMB": 0.9,
+  "frameMedianOfMedians": 2.3,
+  "frameMedians": [
+   2.3,
+   2.2,
+   2.3,
+   2.2,
+   2.5
+  ],
+  "p95Range": [
+   2.4,
+   3
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 25.18,
+  "changedShare": 0.2918,
+  "landSpillShare": 0.0006
+ },
+ "water-W1-overview": {
+  "draws": 46,
+  "trianglesPerFrame": 37862,
+  "texMB": 15.07,
+  "bufMB": 0.9,
+  "frameMedianOfMedians": 2.1,
+  "frameMedians": [
+   1,
+   2,
+   2.2,
+   2.1,
+   2.1
+  ],
+  "p95Range": [
+   2.4,
+   2.9
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 6.78,
+  "changedShare": 0.111,
+  "landSpillShare": 0.0758
+ },
+ "water-W1-ponchettes": {
+  "draws": 35,
+  "trianglesPerFrame": 35410,
+  "texMB": 15.07,
+  "bufMB": 0.9,
+  "frameMedianOfMedians": 2.2,
+  "frameMedians": [
+   2.2,
+   2.2,
+   2.2,
+   2.5,
+   2.4
+  ],
+  "p95Range": [
+   2.4,
+   2.7
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 26.77,
+  "changedShare": 0.3206,
+  "landSpillShare": 0.0069
+ },
+ "grove-T1-park": {
+  "draws": 7,
+  "trianglesPerFrame": 2457362,
+  "texMB": 0.0,
+  "bufMB": 2.96,
+  "frameMedianOfMedians": 4.3,
+  "frameMedians": [
+   3.8,
+   0.2,
+   4.3,
+   4.4,
+   4.9
+  ],
+  "p95Range": [
+   5,
+   5.8
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "skyShare": 0.4131,
+  "lodCounts": {
+   "0": 180,
+   "1": 0,
+   "2": 0
+  },
+  "geometryMB": 2.92,
+  "instanceKB": 23.0,
+  "glbMB": 2.92
+ },
+ "grove-T1-eye": {
+  "draws": 7,
+  "trianglesPerFrame": 2457362,
+  "texMB": 0.0,
+  "bufMB": 2.99,
+  "frameMedianOfMedians": 4.3,
+  "frameMedians": [
+   3.9,
+   4.1,
+   4.3,
+   4.4,
+   4.9
+  ],
+  "p95Range": [
+   5.1,
+   6.4
+  ],
+  "roundsIdentical": true,
+  "meanAbsDiffVsBase": 0.0,
+  "skyShare": 0.3641,
+  "lodCounts": {
+   "0": 180,
+   "1": 0,
+   "2": 0
+  },
+  "geometryMB": 2.92,
+  "instanceKB": 23.0,
+  "glbMB": 2.92
+ }
+}

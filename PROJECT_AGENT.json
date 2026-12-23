@@ -1,0 +1,8 @@
+{
+  "name": "bellagio-memory-universe",
+  "governance": "ond.ai/v1",
+  "maxFileLines": 499,
+  "privateVaultRoot": "~/Library/Application Support/PerformanceOS/memory-universe",
+  "validationScript": "python3 scripts/validate_governance.py",
+  "buildCommand": "cd web && node build.mjs"
+}

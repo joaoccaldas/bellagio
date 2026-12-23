@@ -1,0 +1,17 @@
+{
+  "id": "dubai",
+  "center": {
+    "lat": 25.1412,
+    "lon": 55.195
+  },
+  "bbox": {
+    "west": 55.08,
+    "south": 24.96,
+    "east": 55.34,
+    "north": 25.26
+  },
+  "zoom": 12,
+  "grid": 129,
+  "vertical_scale": 1,
+  "attribution": "Imagery: Esri World Imagery · Elevation: AWS Terrarium · As-of Feb 2020 (IRONMAN 70.3 Dubai)"
+}

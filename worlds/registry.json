@@ -107,6 +107,45 @@
       "rights": "Existing Esri imagery / AWS Terrarium attribution; destination reuse rights require review."
     },
     {
+      "id": "dubai",
+      "name": "Dubai · Feb 2020",
+      "lat": 25.1412,
+      "lon": 55.1852,
+      "kind": "multi-location-world",
+      "route": "worlds/dubai/",
+      "source": "joaoccaldas/bellagio",
+      "places": 14,
+      "era": "2020-02-07",
+      "assets": [
+        {
+          "id": "dubai-elevation",
+          "path": "worlds/dubai/geo/terrain.json",
+          "role": "elevation",
+          "sha256": "2c8ee09d12c934ca894f3aaec787c5029864af4af2989fd498fd15604af3aac3"
+        },
+        {
+          "id": "dubai-imagery",
+          "path": "worlds/dubai/geo/terrain.jpg",
+          "role": "imagery",
+          "sha256": "7bb9cfe97fd5fc5105c169b49a5acadbfa14e14a7b1d34d6d12bbd5eb4557c71"
+        }
+      ],
+      "runtimeEntry": "web/worlds-dist/worlds/dubai/index.html",
+      "proceduralComponents": [
+        {
+          "id": "dubai-2020-landmarks",
+          "source": "worlds/dubai/dubai-landmarks.js",
+          "reuse": "As-of February 2020 architectural massing and active construction cranes."
+        },
+        {
+          "id": "dubai-703-course",
+          "source": "worlds/dubai/dubai-race-703.js",
+          "reuse": "IRONMAN 70.3 Dubai (2020-02-07) swim, T1/T2, Al Qudra bike and Kite Beach run corridors."
+        }
+      ],
+      "rights": "Existing Esri imagery / AWS Terrarium attribution; destination reuse rights require review."
+    },
+    {
       "id": "luxor",
       "name": "Luxor",
       "kind": "world-zone",

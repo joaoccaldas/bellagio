@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#07131e">
+<title>Dubai · Feb 2020 (IRONMAN 70.3 Dubai) · Caldas Worlds</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07131e;color:#f8fafc;font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+/* Layer 0: Ambient Caption (<=40 words at rest) */
+.caption{position:fixed;z-index:10;left:16px;bottom:max(78px,calc(env(safe-area-inset-bottom) + 68px));max-width:440px;pointer-events:none;background:rgba(7,16,28,.68);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:14px 18px;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.eyebrow{font:600 10px/1.2 ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em;text-transform:uppercase;color:#fbbf24;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.caption h1{font-size:clamp(22px,3.6vw,34px);margin:0 0 4px;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.caption p{margin:0;color:#cbd5e1;font-size:12px;line-height:1.4;text-wrap:pretty}
+/* Layer 0: Single Bottom Glass Dock */
+.bottom-dock{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;padding:7px 10px;background:rgba(8,14,24,.76);border:1px solid rgba(255,255,255,.11);border-radius:999px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 50px rgba(0,0,0,.6);max-width:calc(100vw - 24px);overflow-x:auto}
+.dock-pill{border:1px solid transparent;background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:999px;padding:7px 12px;font:600 11px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:.16s ease;font-variant-numeric:tabular-nums}
+.dock-pill:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.dock-pill.active{background:rgba(251,191,36,.18);border-color:rgba(251,191,36,.65);color:#fef08a}
+.dock-sep{width:1px;height:18px;background:rgba(255,255,255,.14);margin:0 2px;flex-shrink:0}
+/* Layer 1: Contextual Floating HUD (Revealed on Focus) */
+.entity-hud{position:fixed;z-index:18;left:16px;top:104px;width:328px;background:rgba(8,12,22,.76);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 16px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 20px 50px rgba(0,0,0,.6);transition:.2s ease}
+.entity-hud.hidden{opacity:0;pointer-events:none;transform:translateY(-6px)}
+.hud-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
+.hud-metric{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:7px 9px}
+.hud-metric b{display:block;font-size:1.02rem;color:#f8fafc;font-variant-numeric:tabular-nums}
+.hud-metric span{display:block;font-size:.63rem;letter-spacing:.08em;color:#94a3b8;margin-top:2px;text-transform:uppercase}
+.hud-insight{font-size:11px;line-height:1.35;color:#fde68a;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;text-wrap:pretty}
+/* Layer 2: Deep Lab & Feb 2020 Provenance Drawer (On-Demand via Lab / Cmd+I) */
+.lab-drawer{position:fixed;z-index:35;right:14px;top:58px;bottom:74px;width:min(420px,calc(100vw - 28px));background:rgba(7,12,22,.92);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:18px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 24px 70px rgba(0,0,0,.75);overflow-y:auto;transition:.22s ease}
+.lab-drawer.hidden{opacity:0;pointer-events:none;transform:translateX(18px)}
+.lab-drawer h2{margin:0 0 6px;font-size:17px;text-wrap:balance}
+.lab-drawer p{margin:0 0 12px;font-size:12px;color:#94a3b8;line-height:1.45;text-wrap:pretty}
+.ledger-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:10px 12px;margin-bottom:8px}
+.ledger-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;font-weight:650}
+.ledger-tag{font:600 9px/1 ui-monospace,monospace;padding:4px 7px;border-radius:999px;background:rgba(251,191,36,.16);color:#fde047}
+.ledger-note{font-size:11px;color:#cbd5e1;margin-top:5px;line-height:1.38}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Interactive Dubai February 2020 IRONMAN 70.3 3D World"></canvas>
+
+<!-- Layer 0: Ambient Caption -->
+<div class="caption">
+  <div class="eyebrow" id="placeEyebrow">AS-OF 2020-02-07 · 12,082 3D BUILDINGS · IRONMAN 70.3 DUBAI</div>
+  <h1 id="placeTitle">Dubai · Feb 2020 (Full 3D)</h1>
+  <p id="placeText">12,082 extruded Feb 2020 OSM buildings + Burj Al Arab, 1.9 km Umm Suqeim swim, 90 km Al Qudra desert bike, and 828 m Burj Khalifa.</p>
+</div>
+
+<!-- Layer 1: Contextual Entity HUD -->
+<aside class="entity-hud hidden" id="entityHud" aria-live="polite">
+  <div class="eyebrow" id="hudKind">RACE HUB · 25.14° N, 55.19° E</div>
+  <div class="hud-metrics" id="hudMetrics"></div>
+  <div class="hud-insight" id="hudInsight"></div>
+</aside>
+
+<!-- Layer 2: On-Demand Feb 2020 As-Of Audit & Telemetry Drawer -->
+<aside class="lab-drawer hidden" id="labDrawer" aria-label="February 2020 Historical Audit & Race Telemetry">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <span class="eyebrow">CALDAS.ASOF / 2020-02-07</span>
+    <button type="button" class="dock-pill" id="btnCloseLab">Close ✕</button>
+  </div>
+  <h2>Dubai February 2020 Architectural & 70.3 Ledger</h2>
+  <p>Reconstructed strictly for <b>February 7, 2020</b> ahead of IRONMAN 70.3 Dubai (12,082 real OpenStreetMap building footprints). Buildings under construction in Feb 2020 feature active tower cranes; post-2020 completions are excluded.</p>
+  <div id="ledgerList"></div>
+</aside>
+
+<!-- Layer 0: Single Bottom Glass Dock -->
+<nav class="bottom-dock" aria-label="Dubai 3D World Controls">
+  <button type="button" class="dock-pill active" data-goto="overview">3D Skyline & Hub</button>
+  <button type="button" class="dock-pill" data-goto="swim_bay">1.9k Swim</button>
+  <button type="button" class="dock-pill" data-goto="burj_al_arab">Burj Al Arab</button>
+  <button type="button" class="dock-pill" data-goto="t1_t2_village">T1 / T2 Arch</button>
+  <button type="button" class="dock-pill" data-goto="al_qudra_dunes">90k Al Qudra</button>
+  <button type="button" class="dock-pill" data-goto="kite_beach">21.1k Run</button>
+  <button type="button" class="dock-pill" data-goto="burj_khalifa">Burj Khalifa</button>
+  <button type="button" class="dock-pill" data-goto="museum_future_2020">2020 Cranes</button>
+  <button type="button" class="dock-pill" data-goto="palm_atlantis">3D Palm</button>
+  <button type="button" class="dock-pill" data-goto="aerial">Peninsula Aerial</button>
+  <div class="dock-sep"></div>
+  <button type="button" class="dock-pill" data-tod="dawn" title="06:35 Race Start Dawn">06:35 Dawn</button>
+  <button type="button" class="dock-pill active" data-tod="day" title="10:15 Arabian Sun">10:15 Sun</button>
+  <button type="button" class="dock-pill" data-tod="sunset" title="17:45 Gulf Sunset">17:45 Dusk</button>
+  <button type="button" class="dock-pill" data-tod="night" title="20:30 Skyline Night">20:30 Night</button>
+  <div class="dock-sep"></div>
+  <button type="button" class="dock-pill" id="btnToggleLab">Feb 2020 Lab · ⌘I</button>
+</nav>
+
+<script type="importmap">{"imports":{"three":"https://esm.sh/three@0.160.0","three/":"https://esm.sh/three@0.160.0/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { detectDevice, installWorldNav, installResize, createFrameLoop, markWorldReady } from '../../world-runtime/core.js';
+import { installPlacesPanel, flyCamera, saveCanvasView } from '../../world-runtime/places.js';
+import { loadGeoTerrain, localMeters } from '../../world-runtime/geo-terrain.js';
+import { installPersonalVaultLayer } from '../../world-runtime/personal-vault-layer.js';
+import { DUBAI_ERA, DUBAI_PLACES, ASOF_2020_LEDGER } from './dubai-asof-2020.js';
+import { buildDubaiLandmarks } from './dubai-landmarks.js';
+import { buildDubaiRace703 } from './dubai-race-703.js';
+
+const { coarse } = detectDevice();
+const canvas = document.querySelector('#c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !coarse, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.08;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x8ec5dc);
+scene.fog = new THREE.FogExp2(0xb8dce8, 0.0000055);
+
+const camera = new THREE.PerspectiveCamera(48, 1, 4, 160000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 25;
+controls.maxDistance = 85000;
+controls.maxPolarAngle = Math.PI * 0.492;
+controls.screenSpacePanning = true;
+
+const hemi = new THREE.HemisphereLight(0xfff6e5, 0x384d54, 1.75);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe9c4, 4.2);
+sun.position.set(-22000, 44000, 21000);
+scene.add(sun);
+
+let geo = null;
+let cancelFlight = null;
+let terrainAvailable = false;
+let landmarksSys = null;
+let raceSys = null;
+let vaultSys = null;
+let placesUi = null;
+
+const TOD_PRESETS = {
+  dawn:   { bg: 0x3b2d4a, fog: 0xd98a6c, hemiSky: 0xffbfa3, hemiGnd: 0x2a2438, sunCol: 0xff8c5a, sunInt: 3.4, sunPos: [34000, 11000, -18000], exp: 1.02 },
+  day:    { bg: 0x8ec5dc, fog: 0xb8dce8, hemiSky: 0xfff6e5, hemiGnd: 0x384d54, sunCol: 0xffe9c4, sunInt: 4.2, sunPos: [-22000, 44000, 21000], exp: 1.08 },
+  sunset: { bg: 0x2b1d38, fog: 0xc86d51, hemiSky: 0xffae73, hemiGnd: 0x241926, sunCol: 0xff6b3d, sunInt: 3.6, sunPos: [-38000, 9500, 22000], exp: 1.04 },
+  night:  { bg: 0x050b14, fog: 0x091322, hemiSky: 0x38bdf8, hemiGnd: 0x050811, sunCol: 0x60a5fa, sunInt: 1.1, sunPos: [0, 35000, 10000], exp: 0.92 },
+};
+
+function setTimeOfDay(key) {
+  const p = TOD_PRESETS[key] || TOD_PRESETS.day;
+  scene.background.setHex(p.bg);
+  scene.fog.color.setHex(p.fog);
+  hemi.color.setHex(p.hemiSky);
+  hemi.groundColor.setHex(p.hemiGnd);
+  sun.color.setHex(p.sunCol);
+  sun.intensity = p.sunInt;
+  sun.position.set(...p.sunPos);
+  renderer.toneMappingExposure = p.exp;
+  document.querySelectorAll('[data-tod]').forEach(b => b.classList.toggle('active', b.dataset.tod === key));
+}
+
+function destinationView(id) {
+  if (id === 'overview') {
+    return {
+      pos: new THREE.Vector3(-1580, 310, -520),
+      target: new THREE.Vector3(1100, 120, -850),
+      title: 'Dubai · Feb 2020 (Full 3D)',
+      text: '12,082 extruded Feb 2020 OSM buildings + Burj Al Arab, 1.9 km Umm Suqeim swim, 90 km Al Qudra desert bike, and 828 m Burj Khalifa.',
+      eyebrow: `AS-OF ${DUBAI_ERA.asOfDate} · 12,082 3D BUILDINGS · ${DUBAI_ERA.event}`,
+      place: null,
+    };
+  }
+  if (id === 'aerial') {
+    return {
+      pos: new THREE.Vector3(-5400, 6800, 9200),
+      target: new THREE.Vector3(400, 140, -600),
+      title: 'Dubai Peninsula & 70.3 Course',
+      text: 'Full 3D archipelago from Palm Jumeirah & Ain Dubai across Jumeirah and Sheikh Zayed Road to the Al Qudra desert dunes.',
+      eyebrow: `PENINSULA AERIAL · ${DUBAI_ERA.asOfDate}`,
+      place: null,
+    };
+  }
+  const p = DUBAI_PLACES[id];
+  const t = geo.toWorld(p.lat, p.lon, 35);
+  const offset =
+    id === 'burj_khalifa'
+      ? new THREE.Vector3(-1250, 720, 1350)
+      : id === 'palm_atlantis'
+        ? new THREE.Vector3(-1800, 920, -1800)
+        : id === 'al_qudra_dunes'
+          ? new THREE.Vector3(-1350, 520, 1350)
+          : new THREE.Vector3(-680, 340, 720);
+  return {
+    pos: t.clone().add(offset),
+    target: t,
+    title: p.label,
+    text: p.description,
+    eyebrow: `${p.kind.toUpperCase()} · ${p.lat.toFixed(4)}° N, ${p.lon.toFixed(4)}° E`,
+    place: p,
+  };
+}
+
+function updateEntityHud(place) {
+  const hud = document.querySelector('#entityHud');
+  if (!place) {
+    hud.classList.add('hidden');
+    return;
+  }
+  document.querySelector('#hudKind').textContent = `${place.kind.toUpperCase()} · ${place.lat.toFixed(3)}° N, ${place.lon.toFixed(3)}° E`;
+  document.querySelector('#hudMetrics').innerHTML = (place.metrics || [])
+    .map(([v, l]) => `<div class="hud-metric"><b>${v}</b><span>${l}</span></div>`)
+    .join('');
+  document.querySelector('#hudInsight').textContent = place.insight || '';
+  hud.classList.remove('hidden');
+}
+
+function goto(id) {
+  const v = destinationView(id);
+  cancelFlight?.();
+  cancelFlight = flyCamera({
+    camera,
+    controls,
+    toPosition: v.pos,
+    toTarget: v.target,
+    duration: id === 'overview' ? 1.45 : 1.2,
+  });
+  document.querySelector('#placeEyebrow').textContent = v.eyebrow;
+  document.querySelector('#placeTitle').textContent = v.title;
+  document.querySelector('#placeText').textContent = v.text;
+  document.body.dataset.place = id;
+  updateEntityHud(v.place);
+  placesUi?.setCurrent(id);
+  document.querySelectorAll('[data-goto]').forEach(b => b.classList.toggle('active', b.dataset.goto === id));
+}
+
+function renderLedger() {
+  const list = document.querySelector('#ledgerList');
+  list.innerHTML = ASOF_2020_LEDGER.map(
+    item => `<div class="ledger-item">
+      <div class="ledger-head"><span>${item.name}</span><span class="ledger-tag">${item.status}</span></div>
+      <div class="ledger-note"><b>${item.year}:</b> ${item.note}</div>
+    </div>`
+  ).join('');
+}
+
+async function init() {
+  installWorldNav({ href: '../../index.html' });
+  renderLedger();
+  try {
+    geo = await loadGeoTerrain(THREE, scene, { base: './geo/', segments: coarse ? 96 : 128, verticalScale: 1.0, unlit: true });
+    terrainAvailable = true;
+    const surround = new THREE.Mesh(
+      new THREE.PlaneGeometry(180000, 180000),
+      new THREE.MeshBasicMaterial({ color: 0x0b2232 })
+    );
+    surround.rotation.x = -Math.PI / 2;
+    surround.position.y = -6;
+    scene.add(surround);
+  } catch (e) {
+    console.warn('Terrain fallback active:', e);
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(34000, 34000, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0xc2a378, roughness: 0.92 })
+    );
+    plane.rotation.x = -Math.PI / 2;
+    scene.add(plane);
+    const center = { lat: 25.1412, lon: 55.195 };
+    geo = {
+      toWorld: (lat, lon, y = 0) => {
+        const [x, n] = localMeters(lat, lon, center);
+        return new THREE.Vector3(x, y, -n);
+      },
+    };
+  }
+
+  landmarksSys = buildDubaiLandmarks(scene, geo);
+  raceSys = buildDubaiRace703(scene, geo);
+  vaultSys = await installPersonalVaultLayer({
+    THREE,
+    scene,
+    geo,
+    dataUrl: '/api/memory-universe/context?world=dubai',
+    onFocusItem: (item, focusPos) => {
+      cancelFlight?.();
+      const offset = new THREE.Vector3(-520, 290, 580);
+      cancelFlight = flyCamera({ camera, controls, toPosition: focusPos.clone().add(offset), toTarget: focusPos, duration: 1.15 });
+      if (item.type === 'strava') {
+        const a = item.data;
+        document.querySelector('#placeEyebrow').textContent = `STRAVA × PHOENIX GPS · ${a.date} · ${a.sport.toUpperCase()}`;
+        document.querySelector('#placeTitle').textContent = a.title;
+        document.querySelector('#placeText').textContent = `${a.distanceKm} km in ${a.durationFormatted} (${a.paceOrSpeed}) · ${a.sampleCount} GPS telemetry samples recorded in Dubai.`;
+        updateEntityHud({
+          kind: `STRAVA ${a.sport}`,
+          lat: a.startLatLng?.[0] || 25.147,
+          lon: a.startLatLng?.[1] || 55.193,
+          metrics: [
+            [`${a.distanceKm} km`, 'DISTANCE'],
+            [a.durationFormatted, 'MOVING TIME'],
+            [a.paceOrSpeed, 'PACE / SPEED'],
+            [a.npWatts ? `${a.npWatts} W NP` : a.avgHr ? `${a.avgHr} bpm` : 'GPS', a.npWatts ? 'NORM POWER' : 'HEART RATE'],
+          ],
+          insight: `Provider: ${a.provider.toUpperCase()} (#${a.externalId}) · Year ${a.year}${a.tss ? ` · TSS ${a.tss}` : ''}`,
+        });
+      } else if (item.type === 'gmail') {
+        const em = item.data;
+        document.querySelector('#placeEyebrow').textContent = `GMAIL VAULT · ${em.date} · ${em.category}`;
+        document.querySelector('#placeTitle').textContent = em.subject;
+        document.querySelector('#placeText').textContent = em.summary;
+        updateEntityHud({
+          kind: em.category,
+          lat: em.lat || 25.147,
+          lon: em.lon || 55.193,
+          metrics: em.metrics || [[em.date, 'DATE'], [String(em.year), 'YEAR']],
+          insight: `From: ${em.from} · Venue: ${em.placeLabel || 'Dubai, UAE'}`,
+        });
+      } else if (item.type === 'place') {
+        const pl = item.data;
+        document.querySelector('#placeEyebrow').textContent = `DUBAI MEMORY PLACE · ${(pl.years || []).join(' & ')}`;
+        document.querySelector('#placeTitle').textContent = pl.name;
+        document.querySelector('#placeText').textContent = pl.summary;
+      }
+    },
+  });
+
+  const places = [
+    { id: 'overview', label: '3D Skyline & 70.3 Hub', description: 'Low-angle 3D vista over Umm Suqeim, Burj Al Arab & Burj Khalifa' },
+    { id: 'aerial', label: 'Peninsula Aerial', description: 'Whole Dubai archipelago from Palm Jumeirah to Al Qudra' },
+    ...Object.entries(DUBAI_PLACES).map(([id, p]) => ({ id, label: p.label, description: p.description })),
+  ];
+  placesUi = installPlacesPanel({
+    title: 'Dubai · Feb 2020 Places',
+    places,
+    initial: 'overview',
+    onSelect: p => goto(p.id),
+    onCapture: () => {
+      renderer.render(scene, camera);
+      return saveCanvasView(renderer.domElement, 'dubai-2020-' + (document.body.dataset.place || 'overview') + '.png');
+    },
+  });
+
+  document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => goto(btn.dataset.goto)));
+  document.querySelectorAll('[data-tod]').forEach(btn => btn.addEventListener('click', () => setTimeOfDay(btn.dataset.tod)));
+
+  const labDrawer = document.querySelector('#labDrawer');
+  const toggleLab = () => labDrawer.classList.toggle('hidden');
+  document.querySelector('#btnToggleLab').addEventListener('click', toggleLab);
+  document.querySelector('#btnCloseLab').addEventListener('click', () => labDrawer.classList.add('hidden'));
+  window.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'i') {
+      e.preventDefault();
+      toggleLab();
+    }
+  });
+
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  canvas.addEventListener('pointerup', e => {
+    if (e.button !== 0) return;
+    pointer.x = (e.clientX / innerWidth) * 2 - 1;
+    pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+    raycaster.setFromCamera(pointer, camera);
+    const allTargets = [...raceSys.pickTargets, ...(vaultSys?.pickTargets || [])];
+    const hits = raycaster.intersectObjects(allTargets, true);
+    if (hits.length > 0) {
+      const ud = hits[0].object.userData;
+      if (ud?.vaultItem && vaultSys) {
+        vaultSys.focusVaultItem(ud.vaultItem);
+      } else if (ud?.placeId) {
+        goto(ud.placeId);
+      }
+    }
+  });
+
+  goto('overview');
+  markWorldReady({ id: 'dubai', detail: { terrainAvailable, kind: 'geo-race-world', era: '2020-02-07', places: places.length } });
+}
+
+installResize({ renderer, camera, quality: () => (coarse ? 'balanced' : 'high') });
+createFrameLoop((dt, elapsed) => {
+  controls.update();
+  landmarksSys?.update(dt, elapsed);
+  raceSys?.update(dt, elapsed);
+  vaultSys?.update(dt, elapsed);
+  renderer.render(scene, camera);
+});
+init();
+</script>
+</body>
+</html>

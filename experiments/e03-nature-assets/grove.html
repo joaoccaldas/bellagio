@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>E03 grove</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%}</style></head>
+<body><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+// E03 · instanced vegetation. One page, four variants (?v=), fixed seeded layout and views.
+// T0 naive per-tree meshes (LOD0) · T1 InstancedMesh LOD0 · T2 InstancedMesh + distance LOD · T3 InstancedMesh LOD2 only.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const V = new URLSearchParams(location.search).get('v') || 'T1';
+const SEEDS = [7, 19, 31], BANDS = [30, 70];   // LOD0 < 30 m <= LOD1 < 70 m <= LOD2
+const VIEWS = {park: {pos: [0, 14, 62], target: [0, 3, -20]}, eye: {pos: [0, 1.7, 45], target: [0, 4, -20]}};
+const renderer = new THREE.WebGLRenderer({canvas: document.querySelector('#c'), antialias: true, powerPreference: 'high-performance'});
+renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xbfd4e6);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.3, 600);
+scene.add(new THREE.HemisphereLight(0xdfefff, 0x4a4536, 1.4));
+const sun = new THREE.DirectionalLight(0xfff1dc, 3.0); sun.position.set(-30, 50, 20); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({color: 0x6f7a4a, roughness: 1}));
+ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+let s = 20261018; const rand = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
+const trees = [];
+for (let tries = 0; trees.length < 180 && tries < 20000; tries++) {
+  const x = -60 + rand() * 120, z = -90 + rand() * 120;
+  if (trees.some(t => Math.hypot(t.x - x, t.z - z) < 5)) continue;
+  trees.push({x, z, rot: rand() * Math.PI * 2, scale: 0.85 + rand() * 0.3, seed: SEEDS[trees.length % 3]});
+}
+const loader = new GLTFLoader();
+const lods = V === 'T3' ? [2] : V === 'T2' ? [0, 1, 2] : [0];
+const parts = {}, glbBytes = {};
+for (const seed of SEEDS) for (const lod of lods) {
+  const url = `/glb/platane_s${seed}_lod${lod}.glb`;
+  const gltf = await loader.loadAsync(url); gltf.scene.updateMatrixWorld(true);
+  glbBytes[url] = (await (await fetch(url)).arrayBuffer()).byteLength;
+  parts[`${seed}/${lod}`] = []; gltf.scene.traverse(o => { if (o.isMesh) parts[`${seed}/${lod}`].push(o); });
+}
+const group = new THREE.Group(); scene.add(group);
+const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+const treeMatrix = t => m4.clone().compose(new THREE.Vector3(t.x, 0, t.z), q.clone().setFromAxisAngle(up, t.rot), new THREE.Vector3(t.scale, t.scale, t.scale));
+function lodFor(t, cam) { const d = Math.hypot(t.x - cam[0], t.z - cam[2]); return V === 'T3' ? 2 : V === 'T2' ? (d < BANDS[0] ? 0 : d < BANDS[1] ? 1 : 2) : 0; }
+function build(view) {
+  group.clear(); const cam = VIEWS[view].pos, counts = {0: 0, 1: 0, 2: 0};
+  if (V === 'T0') {
+    for (const t of trees) for (const p of parts[`${t.seed}/0`]) {
+      const m = new THREE.Mesh(p.geometry, p.material); m.matrixAutoUpdate = false; m.matrix.multiplyMatrices(treeMatrix(t), p.matrixWorld); group.add(m);
+    }
+    counts[0] = trees.length;
+  } else {
+    const buckets = {};
+    for (const t of trees) { const lod = lodFor(t, cam); counts[lod]++; (buckets[`${t.seed}/${lod}`] ||= []).push(t); }
+    for (const [key, list] of Object.entries(buckets)) for (const p of parts[key]) {
+      const im = new THREE.InstancedMesh(p.geometry, p.material, list.length);
+      list.forEach((t, i) => im.setMatrixAt(i, treeMatrix(t).multiply(p.matrixWorld)));
+      im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); group.add(im);
+    }
+  }
+  return counts;
+}
+let lodCounts = null;
+window.__e03 = Object.assign(window.__e03 || {}, {
+  setView(view) {
+    const v = VIEWS[view]; camera.position.set(...v.pos); camera.lookAt(...v.target); camera.updateProjectionMatrix();
+    lodCounts = build(view); document.body.dataset.view = view; return lodCounts;
+  },
+  info: () => {
+    // Retained vertex/index bytes of the meshes actually drawn, plus instance matrices.
+    const geos = new Set(); let instanceBytes = 0;
+    group.children.forEach(o => { geos.add(o.geometry); if (o.isInstancedMesh) instanceBytes += o.instanceMatrix.array.byteLength; });
+    let geometryBytes = 0; for (const g of geos) { for (const a of Object.values(g.attributes)) geometryBytes += a.array.byteLength; if (g.index) geometryBytes += g.index.array.byteLength; }
+    return {render: {...renderer.info.render}, memory: {...renderer.info.memory}, lodCounts, glbBytes, trees: trees.length, objects: group.children.length, geometryBytes, instanceBytes};
+  }
+});
+renderer.setAnimationLoop(() => renderer.render(scene, camera));
+window.__e03.setView('park');
+window.__e03.ready = {variant: V, trees: trees.length, lods};
+</script></body></html>

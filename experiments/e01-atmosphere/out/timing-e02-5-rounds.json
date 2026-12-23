@@ -1,0 +1,1109 @@
+{
+  "experiment": "E01-st-george-atmosphere",
+  "at": "2026-10-18T08:19:11.950Z",
+  "rounds": 5,
+  "viewport": "1440x900@1x",
+  "chrome": "Chrome/155.0.8059.80",
+  "results": [
+    {
+      "round": 1,
+      "variant": "H",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 1181,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "H",
+        "label": "B, with a high-resolution patch (z15 imagery, z14 elevation) near Snow Canyon only",
+        "keepFog": true,
+        "data": "snow-canyon"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "H",
+        "triangles": 131072,
+        "texturePx": [
+          1864,
+          2048
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "H-overview.png",
+          "sha256": "f5bf2de0bb017380fefa63ff43900a599ab10b05879c091d7bafa2212ec9b60f",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2,
+            "p95": 3.5,
+            "mean": 1.71543859649123
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "H-snow_canyon.png",
+          "sha256": "43856a776b2454c5ff371182bf0b291a9554ef54069e42e488495f349e7a391d",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2999999999992724,
+            "p95": 2.8000000000010914,
+            "mean": 1.6266666666666616
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "variant": "B",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 290,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": null,
+      "edgeColour": null,
+      "extra": null,
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "B-overview.png",
+          "sha256": "b25d708a9ae2caed160f153187598aa58486d881da98a1dca960c415ff6b3e16",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 0.8000000000001819,
+            "p95": 3,
+            "mean": 1.5157894736842106
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 36,
+            "p95": 36,
+            "mean": 36
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        },
+        "snow_canyon": {
+          "file": "B-snow_canyon.png",
+          "sha256": "cea6d39cb668fe0b96e6b01c43f5277c3b8f52fa2643aefb8f93bef229d4c442",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 1.8999999999996362,
+            "p95": 2.8000000000010914,
+            "mean": 1.4470175438596478
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 4,
+            "p95": 4,
+            "mean": 4
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        }
+      }
+    },
+    {
+      "round": 1,
+      "variant": "G",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 327,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "G",
+        "label": "B, with a low-resolution context ring (z10 imagery, z9 elevation) around the bbox",
+        "keepFog": true,
+        "data": "ring"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "G",
+        "triangles": 67584,
+        "vertices": 50625,
+        "texturePx": [
+          1165,
+          1023
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "G-overview.png",
+          "sha256": "0cbbf33df52d44891b57a390db1efb177f6cd006cc3342a6d3a5cccd5f195098",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.0999999999994543,
+            "p95": 4.699999999999818,
+            "mean": 2.0098245614035095
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "G-snow_canyon.png",
+          "sha256": "3a5a7712ed5a4c87b050a1f0bf9fe9af76639b33b489b5fc097aec3c13830f01",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2000000000007276,
+            "p95": 2.8000000000010914,
+            "mean": 1.455087719298248
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "variant": "B",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 269,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": null,
+      "edgeColour": null,
+      "extra": null,
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "B-overview.png",
+          "sha256": "b25d708a9ae2caed160f153187598aa58486d881da98a1dca960c415ff6b3e16",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2,
+            "p95": 2.899999999999636,
+            "mean": 1.442807017543859
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 36,
+            "p95": 36,
+            "mean": 36
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        },
+        "snow_canyon": {
+          "file": "B-snow_canyon.png",
+          "sha256": "cea6d39cb668fe0b96e6b01c43f5277c3b8f52fa2643aefb8f93bef229d4c442",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.1999999999989086,
+            "p95": 2.7000000000007276,
+            "mean": 1.3694736842105237
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 4,
+            "p95": 4,
+            "mean": 4
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "variant": "H",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 281,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "H",
+        "label": "B, with a high-resolution patch (z15 imagery, z14 elevation) near Snow Canyon only",
+        "keepFog": true,
+        "data": "snow-canyon"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "H",
+        "triangles": 131072,
+        "texturePx": [
+          1864,
+          2048
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "H-overview.png",
+          "sha256": "f5bf2de0bb017380fefa63ff43900a599ab10b05879c091d7bafa2212ec9b60f",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.399999999999636,
+            "p95": 2.9000000000005457,
+            "mean": 1.565263157894738
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "H-snow_canyon.png",
+          "sha256": "43856a776b2454c5ff371182bf0b291a9554ef54069e42e488495f349e7a391d",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.5,
+            "p95": 2.7000000000007276,
+            "mean": 1.5017543859649123
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 2,
+      "variant": "G",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 296,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "G",
+        "label": "B, with a low-resolution context ring (z10 imagery, z9 elevation) around the bbox",
+        "keepFog": true,
+        "data": "ring"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "G",
+        "triangles": 67584,
+        "vertices": 50625,
+        "texturePx": [
+          1165,
+          1023
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "G-overview.png",
+          "sha256": "0cbbf33df52d44891b57a390db1efb177f6cd006cc3342a6d3a5cccd5f195098",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.199999999999818,
+            "p95": 2.9000000000005457,
+            "mean": 1.5080701754385972
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "G-snow_canyon.png",
+          "sha256": "3a5a7712ed5a4c87b050a1f0bf9fe9af76639b33b489b5fc097aec3c13830f01",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.1999999999989086,
+            "p95": 2.7999999999992724,
+            "mean": 1.3880701754385978
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "variant": "B",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 266,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": null,
+      "edgeColour": null,
+      "extra": null,
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "B-overview.png",
+          "sha256": "b25d708a9ae2caed160f153187598aa58486d881da98a1dca960c415ff6b3e16",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.300000000000182,
+            "p95": 2.9000000000005457,
+            "mean": 1.4771929824561403
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 36,
+            "p95": 36,
+            "mean": 36
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        },
+        "snow_canyon": {
+          "file": "B-snow_canyon.png",
+          "sha256": "cea6d39cb668fe0b96e6b01c43f5277c3b8f52fa2643aefb8f93bef229d4c442",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.1999999999989086,
+            "p95": 2.7000000000007276,
+            "mean": 1.3992982456140326
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 4,
+            "p95": 4,
+            "mean": 4
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "variant": "H",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 275,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "H",
+        "label": "B, with a high-resolution patch (z15 imagery, z14 elevation) near Snow Canyon only",
+        "keepFog": true,
+        "data": "snow-canyon"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "H",
+        "triangles": 131072,
+        "texturePx": [
+          1864,
+          2048
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "H-overview.png",
+          "sha256": "f5bf2de0bb017380fefa63ff43900a599ab10b05879c091d7bafa2212ec9b60f",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.5,
+            "p95": 3.100000000000364,
+            "mean": 1.733684210526314
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "H-snow_canyon.png",
+          "sha256": "43856a776b2454c5ff371182bf0b291a9554ef54069e42e488495f349e7a391d",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2999999999992724,
+            "p95": 3.3000000000010914,
+            "mean": 1.7870175438596465
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 3,
+      "variant": "G",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 325,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "G",
+        "label": "B, with a low-resolution context ring (z10 imagery, z9 elevation) around the bbox",
+        "keepFog": true,
+        "data": "ring"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "G",
+        "triangles": 67584,
+        "vertices": 50625,
+        "texturePx": [
+          1165,
+          1023
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "G-overview.png",
+          "sha256": "0cbbf33df52d44891b57a390db1efb177f6cd006cc3342a6d3a5cccd5f195098",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.199999999999818,
+            "p95": 3,
+            "mean": 1.5098245614035095
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "G-snow_canyon.png",
+          "sha256": "3a5a7712ed5a4c87b050a1f0bf9fe9af76639b33b489b5fc097aec3c13830f01",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2000000000007276,
+            "p95": 2.8000000000010914,
+            "mean": 1.4607017543859688
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "variant": "B",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 267,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": null,
+      "edgeColour": null,
+      "extra": null,
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "B-overview.png",
+          "sha256": "b25d708a9ae2caed160f153187598aa58486d881da98a1dca960c415ff6b3e16",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.100000000000364,
+            "p95": 2.9000000000005457,
+            "mean": 1.4589473684210532
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 36,
+            "p95": 36,
+            "mean": 36
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        },
+        "snow_canyon": {
+          "file": "B-snow_canyon.png",
+          "sha256": "cea6d39cb668fe0b96e6b01c43f5277c3b8f52fa2643aefb8f93bef229d4c442",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2000000000007276,
+            "p95": 2.7000000000007276,
+            "mean": 1.424561403508772
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 4,
+            "p95": 4,
+            "mean": 4
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "variant": "H",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 292,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "H",
+        "label": "B, with a high-resolution patch (z15 imagery, z14 elevation) near Snow Canyon only",
+        "keepFog": true,
+        "data": "snow-canyon"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "H",
+        "triangles": 131072,
+        "texturePx": [
+          1864,
+          2048
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "H-overview.png",
+          "sha256": "f5bf2de0bb017380fefa63ff43900a599ab10b05879c091d7bafa2212ec9b60f",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.100000000000364,
+            "p95": 3.199999999999818,
+            "mean": 1.6150877192982431
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "H-snow_canyon.png",
+          "sha256": "43856a776b2454c5ff371182bf0b291a9554ef54069e42e488495f349e7a391d",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.400000000001455,
+            "p95": 3.5,
+            "mean": 1.9982456140350877
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 4,
+      "variant": "G",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 284,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "G",
+        "label": "B, with a low-resolution context ring (z10 imagery, z9 elevation) around the bbox",
+        "keepFog": true,
+        "data": "ring"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "G",
+        "triangles": 67584,
+        "vertices": 50625,
+        "texturePx": [
+          1165,
+          1023
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "G-overview.png",
+          "sha256": "0cbbf33df52d44891b57a390db1efb177f6cd006cc3342a6d3a5cccd5f195098",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.199999999999818,
+            "p95": 2.800000000000182,
+            "mean": 1.4635087719298259
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "G-snow_canyon.png",
+          "sha256": "3a5a7712ed5a4c87b050a1f0bf9fe9af76639b33b489b5fc097aec3c13830f01",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.1999999999989086,
+            "p95": 2.8000000000010914,
+            "mean": 1.4059649122806979
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "variant": "H",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 288,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "H",
+        "label": "B, with a high-resolution patch (z15 imagery, z14 elevation) near Snow Canyon only",
+        "keepFog": true,
+        "data": "snow-canyon"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "H",
+        "triangles": 131072,
+        "texturePx": [
+          1864,
+          2048
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "H-overview.png",
+          "sha256": "f5bf2de0bb017380fefa63ff43900a599ab10b05879c091d7bafa2212ec9b60f",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.399999999999636,
+            "p95": 3.4000000000005457,
+            "mean": 1.8803508771929844
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "H-snow_canyon.png",
+          "sha256": "43856a776b2454c5ff371182bf0b291a9554ef54069e42e488495f349e7a391d",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.399999999999636,
+            "p95": 2.899999999999636,
+            "mean": 1.6157894736842104
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 26710752,
+            "bufBytes": 5574252,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "variant": "G",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 312,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": {
+        "id": "G",
+        "label": "B, with a low-resolution context ring (z10 imagery, z9 elevation) around the bbox",
+        "keepFog": true,
+        "data": "ring"
+      },
+      "edgeColour": null,
+      "extra": {
+        "layer": "G",
+        "triangles": 67584,
+        "vertices": 50625,
+        "texturePx": [
+          1165,
+          1023
+        ]
+      },
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "G-overview.png",
+          "sha256": "0cbbf33df52d44891b57a390db1efb177f6cd006cc3342a6d3a5cccd5f195098",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2,
+            "p95": 3.2999999999992724,
+            "mean": 1.6140350877192982
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 37,
+            "p95": 37,
+            "mean": 37
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        },
+        "snow_canyon": {
+          "file": "G-snow_canyon.png",
+          "sha256": "3a5a7712ed5a4c87b050a1f0bf9fe9af76639b33b489b5fc097aec3c13830f01",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2.2999999999992724,
+            "p95": 2.899999999999636,
+            "mean": 1.5217543859649147
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 5,
+            "p95": 5,
+            "mean": 5
+          },
+          "gl": {
+            "texBytes": 12702572,
+            "bufBytes": 2856540,
+            "textures": 9
+          }
+        }
+      }
+    },
+    {
+      "round": 5,
+      "variant": "B",
+      "ready": {
+        "id": "st-george",
+        "terrainAvailable": true,
+        "kind": "geo-race-world",
+        "era": "2022-10-28/29",
+        "places": 7
+      },
+      "readyMs": 267,
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5, Unspecified Version)",
+      "atmosphere": null,
+      "edgeColour": null,
+      "extra": null,
+      "errors": [],
+      "views": {
+        "overview": {
+          "file": "B-overview.png",
+          "sha256": "b25d708a9ae2caed160f153187598aa58486d881da98a1dca960c415ff6b3e16",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 2,
+            "p95": 3.399999999999636,
+            "mean": 1.7515789473684205
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 36,
+            "p95": 36,
+            "mean": 36
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        },
+        "snow_canyon": {
+          "file": "B-snow_canyon.png",
+          "sha256": "cea6d39cb668fe0b96e6b01c43f5277c3b8f52fa2643aefb8f93bef229d4c442",
+          "settled": true,
+          "arrival": "verified",
+          "frameMs": {
+            "n": 285,
+            "median": 0.3999999999996362,
+            "p95": 3,
+            "mean": 1.4771929824561403
+          },
+          "drawCalls": {
+            "n": 285,
+            "median": 4,
+            "p95": 4,
+            "mean": 4
+          },
+          "gl": {
+            "texBytes": 6351300,
+            "bufBytes": 831036,
+            "textures": 8
+          }
+        }
+      }
+    }
+  ]
+}

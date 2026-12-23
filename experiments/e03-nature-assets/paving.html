@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>E03 paving</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}canvas{display:block;width:100%;height:100%}</style></head>
+<body><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+// E03 · dry/wet paving. Same 3x3 layout of one 3 m field, same sky, sun and views.
+// P0 dry GLB · P1 dry GLB with a runtime "cheap wet" tweak (no textures) · P2 wet GLB · P3 dry/wet variant package, Wet selected.
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {materialVariantAssignments} from '/studio-web/material-variants.js';
+const V = new URLSearchParams(location.search).get('v') || 'P0';
+const VIEWS = {stand: {pos: [0, 1.6, 4.4], target: [0, 0, -3]}, oblique: {pos: [4.2, 3.0, 4.2], target: [0, 0, 0]}};
+const renderer = new THREE.WebGLRenderer({canvas: document.querySelector('#c'), antialias: true, powerPreference: 'high-performance'});
+renderer.setPixelRatio(1); renderer.setSize(innerWidth, innerHeight, false);
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+// Deterministic outdoor sky (equirect gradient); used as background and as the only environment.
+const sky = document.createElement('canvas'); sky.width = 512; sky.height = 256;
+const g = sky.getContext('2d'), grad = g.createLinearGradient(0, 0, 0, 256);
+grad.addColorStop(0, '#5f8fc6'); grad.addColorStop(0.47, '#d9e3ea'); grad.addColorStop(0.53, '#8a857a'); grad.addColorStop(1, '#3f3b35');
+g.fillStyle = grad; g.fillRect(0, 0, 512, 256);
+const skyTex = new THREE.CanvasTexture(sky); skyTex.mapping = THREE.EquirectangularReflectionMapping; skyTex.colorSpace = THREE.SRGBColorSpace;
+const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromEquirectangular(skyTex).texture; scene.background = skyTex;
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.4); sun.position.set(-6, 5, -14); scene.add(sun);
+const file = V === 'P2' ? '/glb/paving_field_wet.glb' : V === 'P3' ? '/variants/paving_field_dry_wet.glb' : '/glb/paving_field_dry.glb';
+const gltf = await new GLTFLoader().loadAsync(file);
+const glbBytes = (await (await fetch(file)).arrayBuffer()).byteLength;
+const originals = []; gltf.scene.traverse(o => { if (o.isMesh) originals.push([o, o.material]); });
+if (V === 'P3') for (const [o, m] of await materialVariantAssignments(gltf, originals, 'Wet')) o.material = m;
+if (V === 'P1') for (const [o, m] of originals) if (m.name.startsWith('S_Stone')) {
+  const wet = m.clone(); wet.color.multiplyScalar(0.62); wet.roughness = 0.3; o.material = wet;   // same darkening as the wet map, damp roughness
+}
+for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const c = gltf.scene.clone(); c.position.set(i * 3, 0, j * 3); scene.add(c); }
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 200);
+window.__e03 = Object.assign(window.__e03 || {}, {
+  setView(view) { const v = VIEWS[view]; camera.position.set(...v.pos); camera.lookAt(...v.target); camera.updateProjectionMatrix(); document.body.dataset.view = view; return view; },
+  info: () => ({render: {...renderer.info.render}, memory: {...renderer.info.memory}, glbBytes, file})
+});
+renderer.setAnimationLoop(() => renderer.render(scene, camera));
+window.__e03.setView('stand');
+window.__e03.ready = {variant: V, file};
+</script></body></html>

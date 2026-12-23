@@ -8,13 +8,13 @@
 <style>
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#170d09;color:#fff;font-family:Inter,system-ui,sans-serif}
 *{box-sizing:border-box}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.caption{position:fixed;z-index:4;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));max-width:620px;pointer-events:none;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,rgba(7,21,29,.75),rgba(7,21,29,.05));padding:16px;border-radius:12px}
+.caption{position:fixed;z-index:4;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));max-width:620px;pointer-events:none;text-shadow:0 2px 8px #000;background:linear-gradient(90deg,rgba(7,21,29,.82),rgba(7,21,29,.12));padding:16px;border-radius:12px}
 .caption h1{font-size:clamp(28px,7vw,52px);margin:0 0 5px;line-height:.95}.caption p{margin:0;color:#ead0bc;font-size:12px;line-height:1.42}.hint{margin-top:7px;font-size:10px;color:#d7a780}.attr{margin-top:5px;font-size:9px;color:#c49b82}
 </style>
 </head>
 <body>
 <canvas id="c" aria-label="Interactive St. George 2022 World Championship 3D world"></canvas>
-<div class="caption"><h1 id="placeTitle">St. George · 2022</h1><p id="placeText">IRONMAN 70.3 World Championship · October 28–29, 2022.</p><div class="hint">Drag to orbit · pinch / wheel to zoom · Places to travel</div><div class="attr">Imagery: Esri · Elevation: AWS Terrarium · Connections and landmark massing are illustrative.</div></div>
+<div class="caption"><h1 id="placeTitle">St. George · 2022</h1><p id="placeText">IRONMAN 70.3 World Championship · October 28–29, 2022 · Town Square Finish, Red Hills &amp; Snow Canyon.</p><div class="hint">Click any 3D Strava GPS ribbon, Gmail beacon, or Photo monolith · Drag to orbit · Places to travel</div><div class="attr">Imagery: Esri · Elevation: AWS Terrarium · Sovereign Memory Universe</div></div>
 <script type="importmap">{"imports":{"three":"https://esm.sh/three@0.160.0","three/":"https://esm.sh/three@0.160.0/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -22,26 +22,28 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { detectDevice, installWorldNav, installResize, createFrameLoop, markWorldReady } from '../../world-runtime/core.js';
 import { installPlacesPanel, flyCamera, saveCanvasView } from '../../world-runtime/places.js';
 import { loadGeoTerrain, localMeters, terrainConnection } from '../../world-runtime/geo-terrain.js';
+import { installPersonalVaultLayer } from '../../world-runtime/personal-vault-layer.js';
+import { buildStGeorge3DLandmarks } from './st-george-landmarks.js';
 
 const {coarse}=detectDevice();
 const renderer=new THREE.WebGLRenderer({canvas:document.querySelector('#c'),antialias:!coarse,powerPreference:'high-performance'});
-renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-const scene=new THREE.Scene();scene.background=new THREE.Color(0xb98361);scene.fog=new THREE.FogExp2(0xc08f70,.000008);
-const camera=new THREE.PerspectiveCamera(48,1,2,120000);
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=25;controls.maxDistance=65000;controls.maxPolarAngle=Math.PI*.495;controls.screenSpacePanning=true;controls.zoomSpeed=.9;controls.panSpeed=.7;
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x28150e);scene.fog=new THREE.FogExp2(0x3b1f14,.000018);
+const camera=new THREE.PerspectiveCamera(46,1,2,120000);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=25;controls.maxDistance=65000;controls.maxPolarAngle=Math.PI*.492;controls.screenSpacePanning=true;controls.zoomSpeed=.9;controls.panSpeed=.7;
 controls.touches.ONE=THREE.TOUCH.ROTATE;controls.touches.TWO=THREE.TOUCH.DOLLY_PAN;
-scene.add(new THREE.HemisphereLight(0xffdfc2,0x4a2015,1.7));
-const sun=new THREE.DirectionalLight(0xffc487,4.0);sun.position.set(-22000,38000,17000);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xffdfc2,0x4a2015,1.8));
+const sun=new THREE.DirectionalLight(0xffc487,4.2);sun.position.set(-22000,28000,17000);scene.add(sun);
 
 const P={
- sand_hollow:{label:'Sand Hollow / T1',description:'Swim start and Transition 1',lat:37.12056,lon:-113.38528},
- snow_canyon:{label:'Snow Canyon',description:'Signature red-rock bike corridor',lat:37.20306,lon:-113.64},
- red_hills:{label:'Red Hills',description:'Red Hills Parkway / run terrain',lat:37.11406,lon:-113.57471},
- town_square:{label:'Town Square Park / finish',description:'IRONMAN Village and finish',lat:37.1074,lon:-113.58492},
- t2:{label:'Tabernacle St / 100W · T2',description:'2022 Transition 2',lat:37.1078,lon:-113.5837},
- convention:{label:'Dixie Convention Center',description:'Race-week ceremonies',lat:37.07712,lon:-113.5824}
+ town_square:{label:'Town Square Park / Finish',description:'2022 IRONMAN 70.3 World Championship Finish Arch & Kanute Run',lat:37.1074,lon:-113.58492},
+ red_hills:{label:'Red Hills Parkway',description:'Red Hills sandstone mesas & Championship run course',lat:37.11406,lon:-113.57471},
+ snow_canyon:{label:'Snow Canyon State Park',description:'Signature 89.4 km Navajo sandstone & basalt bike climb',lat:37.20306,lon:-113.64},
+ sand_hollow:{label:'Sand Hollow Reservoir / T1',description:'1,868 m World Championship swim & Transition 1',lat:37.12056,lon:-113.38528},
+ t2:{label:'Tabernacle St / 100W · T2',description:'2022 Split-Transition 2 bike-to-run hub',lat:37.1078,lon:-113.5837},
+ convention:{label:'Dixie Convention Center',description:'USAT #362885255 check-in & race-week ceremonies',lat:37.07712,lon:-113.5824}
 };
-let geo=null,cancelFlight=null,terrainAvailable=false;
+let geo=null,cancelFlight=null,terrainAvailable=false,vaultSys=null;
 
 function marker(pos,color=0xff6a2a,height=110){
  const g=new THREE.Group();g.position.copy(pos);
@@ -50,29 +52,24 @@ function marker(pos,color=0xff6a2a,height=110){
  const ring=new THREE.Mesh(new THREE.TorusGeometry(40,5,8,28),new THREE.MeshBasicMaterial({color,toneMapped:false}));
  ring.rotation.x=Math.PI/2;ring.position.y=4;g.add(ring);scene.add(g);return g;
 }
-function boxAt(lat,lon,w,h,d,mat,y=0){
- const p=geo.toWorld(lat,lon,y),m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.copy(p);m.position.y+=h/2;scene.add(m);return m;
-}
-function archAt(lat,lon){
- const mat=new THREE.MeshStandardMaterial({color:0x111111,roughness:.8}),white=new THREE.MeshStandardMaterial({color:0xf2eee8,roughness:.7});
- const p=geo.toWorld(lat,lon,3);
- for(const dx of [-18,18]){const m=new THREE.Mesh(new THREE.BoxGeometry(3,32,3),mat);m.position.copy(p).add(new THREE.Vector3(dx,16,0));scene.add(m)}
- const top=new THREE.Mesh(new THREE.BoxGeometry(39,4,4),white);top.position.copy(p).add(new THREE.Vector3(0,31,0));scene.add(top);
-}
 function routeLine(keys,color=0xff532c){
  const points=terrainConnection(geo,keys.map(k=>P[k]));
  const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color,transparent:true,opacity:.9,toneMapped:false}));
  line.name='ILLUSTRATIVE_CONNECTION';line.userData.asset_id='illustrative-place-connection';line.userData.not_official_course=true;scene.add(line);
 }
 function destinationView(id){
- if(id==='overview') return {pos:new THREE.Vector3(0,26000,26000),target:new THREE.Vector3(0,500,0),title:'St. George',text:'2022 geography study · Sand Hollow, Snow Canyon and downtown.'};
+ if(id==='overview'){
+   const t=geo.toWorld(P.town_square.lat,P.town_square.lon,35);
+   return {pos:t.clone().add(new THREE.Vector3(-420,210,520)),target:t.clone().add(new THREE.Vector3(120,25,-180)),title:'St. George · Oct 2022 WC',text:'Low-angle 3D Championship vista over Town Square, Red Hills & your 10 real Oct 2022 Utah Strava GPS tracks.'};
+ }
+ if(id==='aerial') return {pos:new THREE.Vector3(0,18000,22000),target:new THREE.Vector3(0,400,0),title:'Whole 2022 Utah Region',text:'Regional DEM overview from Sand Hollow Reservoir across St. George to Snow Canyon.'};
  const p=P[id],t=geo.toWorld(p.lat,p.lon,20);
  const close=['town_square','t2','convention'].includes(id);
- const offset=close?new THREE.Vector3(500,360,500):new THREE.Vector3(1700,1100,1700);
+ const offset=close?new THREE.Vector3(380,220,420):new THREE.Vector3(1200,620,1200);
  return {pos:t.clone().add(offset),target:t,title:p.label,text:p.description};
 }
 function goto(id){
- const v=destinationView(id);cancelFlight?.();cancelFlight=flyCamera({camera,controls,toPosition:v.pos,toTarget:v.target,duration:id==='overview'?1.5:1.25});
+ const v=destinationView(id);cancelFlight?.();cancelFlight=flyCamera({camera,controls,toPosition:v.pos,toTarget:v.target,duration:1.25});
  document.querySelector('#placeTitle').textContent=v.title;document.querySelector('#placeText').textContent=terrainAvailable?v.text:'Schematic fallback · geographic terrain unavailable.';
  document.body.dataset.place=id;
 }
@@ -81,27 +78,35 @@ async function init(){
  installWorldNav({href:'../../index.html'});
  try{geo=await loadGeoTerrain(THREE,scene,{base:'./geo/',segments:coarse?96:128,unlit:true});terrainAvailable=true;}
  catch(e){
-   console.error('Terrain unavailable; showing a schematic fallback',e);
-   const plane=new THREE.Mesh(new THREE.PlaneGeometry(40000,40000,20,20),new THREE.MeshStandardMaterial({color:0x7b3321,roughness:1}));plane.rotation.x=-Math.PI/2;scene.add(plane);
+   const plane=new THREE.Mesh(new THREE.PlaneGeometry(60000,60000,20,20),new THREE.MeshStandardMaterial({color:0x7b3321,roughness:1}));plane.rotation.x=-Math.PI/2;scene.add(plane);
    const center={lat:37.13,lon:-113.53};
    geo={toWorld:(lat,lon,y=0)=>{const [x,n]=localMeters(lat,lon,center);return new THREE.Vector3(x,y,-n)}};
  }
- const red=new THREE.MeshStandardMaterial({color:0xb04d31,roughness:.9}),sand=new THREE.MeshStandardMaterial({color:0xe2d4c3,roughness:.86}),dark=new THREE.MeshStandardMaterial({color:0x262321,roughness:.9}),green=new THREE.MeshStandardMaterial({color:0x637b43,roughness:.95});
+ buildStGeorge3DLandmarks(THREE,scene,geo,P);
  for(const [id,p] of Object.entries(P)) marker(geo.toWorld(p.lat,p.lon,4),id==='snow_canyon'?0xff9a58:0xff5d2a,id==='snow_canyon'?160:100);
- // 2022 venue detail
- archAt(P.town_square.lat,P.town_square.lon);
- boxAt(P.t2.lat,P.t2.lon,52,22,35,red,1);
- boxAt(P.convention.lat,P.convention.lon,150,34,90,sand,1);
- boxAt(P.town_square.lat+0.00018,P.town_square.lon+0.00018,95,1.5,72,green,1);
- for(let i=0;i<16;i++) boxAt(P.sand_hollow.lat+(i%8)*0.000035,P.sand_hollow.lon+Math.floor(i/8)*0.00007,4,3,24,dark,2);
  routeLine(['sand_hollow','town_square','red_hills','snow_canyon'],0xff4d21);
- const places=[{id:'overview',label:'Whole 2022 world',description:'Championship geography'},...Object.entries(P).map(([id,p])=>({id,label:p.label,description:p.description}))];
+ vaultSys = await installPersonalVaultLayer({
+   THREE, scene, camera, renderer, geo, worldId: 'st-george', dataUrl: '/api/memory-universe/context?world=st-george',
+   onFocusItem: (item, focusPos) => {
+     cancelFlight?.();
+     cancelFlight = flyCamera({ camera, controls, toPosition: focusPos.clone().add(new THREE.Vector3(520, 310, 520)), toTarget: focusPos, duration: 1.15 });
+     if (item.type === 'strava') {
+       const a = item.data;
+       document.querySelector('#placeTitle').textContent = a.title;
+       document.querySelector('#placeText').textContent = `${a.date} · ${a.distanceKm} km in ${a.durationFormatted} (${a.paceOrSpeed}) · ${a.sampleCount} Utah GPS points`;
+     } else if (item.type === 'gmail') {
+       document.querySelector('#placeTitle').textContent = item.data.subject;
+       document.querySelector('#placeText').textContent = item.data.summary;
+     }
+   }
+ });
+ const places=[{id:'overview',label:'Town Square & Red Hills 3D',description:'Low-angle 3D Championship vista'},...Object.entries(P).map(([id,p])=>({id,label:p.label,description:p.description})),{id:'aerial',label:'Regional Utah Overview',description:'Sand Hollow to Snow Canyon aerial'}];
  installPlacesPanel({title:'St. George 2022 places',places,initial:'overview',onSelect:p=>goto(p.id),onCapture:()=>{renderer.render(scene,camera);return saveCanvasView(renderer.domElement,'st-george-'+(document.body.dataset.place||'overview')+'.png');}});
  goto('overview');
  markWorldReady({id:'st-george',detail:{terrainAvailable,kind:'geo-race-world',era:'2022-10-28/29',places:places.length}});
 }
 installResize({renderer,camera,quality:()=>coarse?'balanced':'high'});
-createFrameLoop(()=>{controls.update();renderer.render(scene,camera)});
+createFrameLoop((dt,elapsed)=>{controls.update();vaultSys?.update(dt,elapsed);renderer.render(scene,camera)});
 init();
 </script>
 </body>

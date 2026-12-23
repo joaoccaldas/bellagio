@@ -1,0 +1,322 @@
+{
+  "A-overview": {
+    "far": {
+      "meanL": 144.6,
+      "rmsContrast": 0.026,
+      "meanSat": 118.8,
+      "edgeEnergy": 1.0
+    },
+    "near": {
+      "meanL": 151.9,
+      "rmsContrast": 0.052,
+      "meanSat": 115.7,
+      "edgeEnergy": 7.1
+    },
+    "mid": {
+      "edgeEnergy": 3.46
+    },
+    "backgroundFraction": 0.479,
+    "farNearContrastRatio": 0.5,
+    "meanAbsDiffVsB": 16.29
+  },
+  "A-snow_canyon": {
+    "far": {
+      "meanL": 144.4,
+      "rmsContrast": 0.233,
+      "meanSat": 133.4,
+      "edgeEnergy": 11.33
+    },
+    "near": {
+      "meanL": 151.7,
+      "rmsContrast": 0.154,
+      "meanSat": 136.8,
+      "edgeEnergy": 1.85
+    },
+    "mid": {
+      "edgeEnergy": 2.3
+    },
+    "backgroundFraction": 0.077,
+    "farNearContrastRatio": 1.513,
+    "meanAbsDiffVsB": 23.58
+  },
+  "B-overview": {
+    "far": {
+      "meanL": 138.7,
+      "rmsContrast": 0.098,
+      "meanSat": 113.4,
+      "edgeEnergy": 4.87
+    },
+    "near": {
+      "meanL": 133.5,
+      "rmsContrast": 0.158,
+      "meanSat": 81.5,
+      "edgeEnergy": 20.02
+    },
+    "mid": {
+      "edgeEnergy": 19.71
+    },
+    "backgroundFraction": 0.439,
+    "farNearContrastRatio": 0.62,
+    "meanAbsDiffVsB": 0.0
+  },
+  "B-snow_canyon": {
+    "far": {
+      "meanL": 132.1,
+      "rmsContrast": 0.267,
+      "meanSat": 82.1,
+      "edgeEnergy": 10.93
+    },
+    "near": {
+      "meanL": 128.9,
+      "rmsContrast": 0.158,
+      "meanSat": 65.0,
+      "edgeEnergy": 1.71
+    },
+    "mid": {
+      "edgeEnergy": 2.12
+    },
+    "backgroundFraction": 0.077,
+    "farNearContrastRatio": 1.69,
+    "meanAbsDiffVsB": 0.0
+  },
+  "C-overview": {
+    "far": {
+      "meanL": 143.3,
+      "rmsContrast": 0.017,
+      "meanSat": 117.6,
+      "edgeEnergy": 1.72
+    },
+    "near": {
+      "meanL": 145.2,
+      "rmsContrast": 0.054,
+      "meanSat": 99.7,
+      "edgeEnergy": 8.16
+    },
+    "mid": {
+      "edgeEnergy": 6.52
+    },
+    "backgroundFraction": 0.445,
+    "farNearContrastRatio": 0.315,
+    "meanAbsDiffVsB": 12.07
+  },
+  "C-snow_canyon": {
+    "far": {
+      "meanL": 135.3,
+      "rmsContrast": 0.216,
+      "meanSat": 87.8,
+      "edgeEnergy": 9.04
+    },
+    "near": {
+      "meanL": 130.2,
+      "rmsContrast": 0.149,
+      "meanSat": 67.6,
+      "edgeEnergy": 1.7
+    },
+    "mid": {
+      "edgeEnergy": 2.01
+    },
+    "backgroundFraction": 0.077,
+    "farNearContrastRatio": 1.45,
+    "meanAbsDiffVsB": 3.14
+  },
+  "D-overview": {
+    "far": {
+      "meanL": 138.1,
+      "rmsContrast": 0.11,
+      "meanSat": 112.7,
+      "edgeEnergy": 5.25
+    },
+    "near": {
+      "meanL": 133.3,
+      "rmsContrast": 0.16,
+      "meanSat": 81.2,
+      "edgeEnergy": 20.22
+    },
+    "mid": {
+      "edgeEnergy": 20.46
+    },
+    "backgroundFraction": 0.439,
+    "farNearContrastRatio": 0.688,
+    "meanAbsDiffVsB": 0.62
+  },
+  "D-snow_canyon": {
+    "far": {
+      "meanL": 133.6,
+      "rmsContrast": 0.244,
+      "meanSat": 84.6,
+      "edgeEnergy": 10.1
+    },
+    "near": {
+      "meanL": 129.5,
+      "rmsContrast": 0.154,
+      "meanSat": 66.2,
+      "edgeEnergy": 1.71
+    },
+    "mid": {
+      "edgeEnergy": 2.07
+    },
+    "backgroundFraction": 0.077,
+    "farNearContrastRatio": 1.584,
+    "meanAbsDiffVsB": 1.45
+  },
+  "E-overview": {
+    "far": {
+      "meanL": 174.4,
+      "rmsContrast": 0.163,
+      "meanSat": 40.8,
+      "edgeEnergy": 5.62
+    },
+    "near": {
+      "meanL": 141.1,
+      "rmsContrast": 0.201,
+      "meanSat": 62.0,
+      "edgeEnergy": 20.73
+    },
+    "mid": {
+      "edgeEnergy": 20.61
+    },
+    "backgroundFraction": 0.001,
+    "farNearContrastRatio": 0.811,
+    "meanAbsDiffVsB": 27.13
+  },
+  "E-snow_canyon": {
+    "far": {
+      "meanL": 145.5,
+      "rmsContrast": 0.269,
+      "meanSat": 53.4,
+      "edgeEnergy": 10.52
+    },
+    "near": {
+      "meanL": 130.3,
+      "rmsContrast": 0.153,
+      "meanSat": 61.5,
+      "edgeEnergy": 1.71
+    },
+    "mid": {
+      "edgeEnergy": 2.07
+    },
+    "backgroundFraction": 0.0,
+    "farNearContrastRatio": 1.758,
+    "meanAbsDiffVsB": 7.26
+  },
+  "F-overview": {
+    "far": {
+      "meanL": 116.6,
+      "rmsContrast": 0.066,
+      "meanSat": 70.6,
+      "edgeEnergy": 3.4
+    },
+    "near": {
+      "meanL": 125.4,
+      "rmsContrast": 0.134,
+      "meanSat": 73.8,
+      "edgeEnergy": 13.81
+    },
+    "mid": {
+      "edgeEnergy": 17.39
+    },
+    "backgroundFraction": 0.001,
+    "farNearContrastRatio": 0.493,
+    "meanAbsDiffVsB": 14.68
+  },
+  "F-snow_canyon": {
+    "far": {
+      "meanL": 125.7,
+      "rmsContrast": 0.269,
+      "meanSat": 70.1,
+      "edgeEnergy": 8.87
+    },
+    "near": {
+      "meanL": 128.9,
+      "rmsContrast": 0.158,
+      "meanSat": 65.0,
+      "edgeEnergy": 1.71
+    },
+    "mid": {
+      "edgeEnergy": 2.12
+    },
+    "backgroundFraction": 0.0,
+    "farNearContrastRatio": 1.703,
+    "meanAbsDiffVsB": 2.74
+  },
+  "G-overview": {
+    "far": {
+      "meanL": 97.1,
+      "rmsContrast": 0.262,
+      "meanSat": 76.1,
+      "edgeEnergy": 13.1
+    },
+    "near": {
+      "meanL": 132.3,
+      "rmsContrast": 0.162,
+      "meanSat": 72.9,
+      "edgeEnergy": 20.28
+    },
+    "mid": {
+      "edgeEnergy": 21.43
+    },
+    "backgroundFraction": 0.001,
+    "farNearContrastRatio": 1.617,
+    "meanAbsDiffVsB": 17.88
+  },
+  "G-snow_canyon": {
+    "far": {
+      "meanL": 122.3,
+      "rmsContrast": 0.311,
+      "meanSat": 68.6,
+      "edgeEnergy": 14.32
+    },
+    "near": {
+      "meanL": 128.9,
+      "rmsContrast": 0.158,
+      "meanSat": 65.0,
+      "edgeEnergy": 1.71
+    },
+    "mid": {
+      "edgeEnergy": 2.12
+    },
+    "backgroundFraction": 0.0,
+    "farNearContrastRatio": 1.968,
+    "meanAbsDiffVsB": 3.34
+  },
+  "H-overview": {
+    "far": {
+      "meanL": 138.7,
+      "rmsContrast": 0.098,
+      "meanSat": 113.4,
+      "edgeEnergy": 4.86
+    },
+    "near": {
+      "meanL": 133.5,
+      "rmsContrast": 0.158,
+      "meanSat": 81.5,
+      "edgeEnergy": 20.02
+    },
+    "mid": {
+      "edgeEnergy": 19.61
+    },
+    "backgroundFraction": 0.439,
+    "farNearContrastRatio": 0.62,
+    "meanAbsDiffVsB": 0.11
+  },
+  "H-snow_canyon": {
+    "far": {
+      "meanL": 133.8,
+      "rmsContrast": 0.266,
+      "meanSat": 82.5,
+      "edgeEnergy": 16.35
+    },
+    "near": {
+      "meanL": 127.3,
+      "rmsContrast": 0.258,
+      "meanSat": 69.2,
+      "edgeEnergy": 11.63
+    },
+    "mid": {
+      "edgeEnergy": 15.19
+    },
+    "backgroundFraction": 0.078,
+    "farNearContrastRatio": 1.031,
+    "meanAbsDiffVsB": 13.48
+  }
+}
